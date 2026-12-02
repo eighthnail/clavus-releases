@@ -1,0 +1,29 @@
+# Changelog
+
+User-facing notes for public Clavus beta builds.
+
+## v0.1.0-beta.1
+
+First Soft-Launch Padlock beta for Cursor and VS Code.
+
+### Added
+
+- **Clavus Padlock** extension with nested menus: Freeze & Lock, Unlock & Re-lock, Proof Checks, Remove Protection, Shield & Connections.
+- **AST-span locks** for TypeScript, JavaScript, and Python, plus **whole-file / folder / project** freezes.
+- **Coupled Proof Checks** and **Auto-Check** upgrade from Quick Freeze.
+- **Suggest Priority Locks** to rank what to protect next.
+- **Quiet Explorer badges** (`●` / `◐` / `○` / `!`) and **gutter rails** (green / amber / red).
+- **Glass-Vault diagnosis**, Unlock Proposals, **Inspect Alerts**, and **Unlock Suspect to Fix**.
+- **Credit-Burn Circuit Breaker** with Visual Inspector Likely Root Cause.
+- **Link / Unlink Connected Pieces** with Auto-Link for detected import connections.
+- **Visual Inspector** on localhost — Protected Pieces, Connected Features, Live Shield Log.
+- **One-Way Agent Ratchet** — agents may tighten only; humans unlock.
+- **14-day Reverse Trial** → free 3-lock sandbox with **Zero-Hostage** behaviour (existing locks stay active).
+- Canonical **`CLAVUS_*`** error codes with Maker-plain messages.
+- Dual harness Shield install for **Cursor** and **Claude Code**.
+
+### Known beta limits
+
+- Languages beyond TS / JS / Python are not span-locked in this build.
+- Format-on-save inside locks surfaces as formatting drift by design — unlock or revert.
+- Use Git; this is a pre-release beta ([EULA.md](EULA.md)).

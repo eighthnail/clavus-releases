@@ -1,0 +1,63 @@
+# Clavus — Public Releases
+
+**Clavus** freezes working code so Cursor and Claude cannot break it or cheat your checks.
+
+This repository is the public beta pack for [clavus.dev](https://clavus.dev): downloadable `.vsix` builds, checksums, and Maker-facing docs. The product runs **entirely on your machine** — your source stays local.
+
+## Beta overview
+
+- **Padlock extension** for Cursor and VS Code (`clavus-padlock`).
+- **AST-aware locks** for TypeScript, JavaScript, and Python — piece, file, folder, or whole project.
+- **Coupled Proof Checks** so agents cannot silently skip or rewrite your smoke tests.
+- **One-Way Agent Ratchet** — AI can tighten protection; only you unlock or remove it.
+- **14-day Reverse Trial**, then a free 3-lock sandbox. Existing protections are never auto-cleared (**Zero-Hostage Promise**).
+
+## Download & verify
+
+1. Open the **Releases** tab on this repository.
+2. Download the latest `clavus-padlock-*.vsix` for your beta tag.
+3. Download `SHA256SUMS.txt` from the same release.
+4. Verify the archive before install:
+
+```bash
+# Windows (PowerShell)
+Get-FileHash .\clavus-padlock-0.1.0.vsix -Algorithm SHA256
+# Compare the hash to the matching line in SHA256SUMS.txt
+
+# macOS / Linux
+shasum -a 256 clavus-padlock-0.1.0.vsix
+# or: sha256sum clavus-padlock-0.1.0.vsix
+```
+
+5. In Cursor or VS Code: **Extensions → … → Install from VSIX…** and choose the verified file.
+
+Then follow [QUICKSTART.md](QUICKSTART.md).
+
+## Documentation
+
+| Doc | What it covers |
+| :--- | :--- |
+| [QUICKSTART.md](QUICKSTART.md) | Prerequisites and first 60 seconds |
+| [FEATURES_AND_COMMANDS.md](FEATURES_AND_COMMANDS.md) | Which lock to use, every `Clavus ▸` command, agent limits |
+| [HOW_TO_GUIDES.md](HOW_TO_GUIDES.md) | Practical recipes (sprint ratchet, Proof Checks, debugging, formatters, harnesses, Inspector) |
+| [FAQ.md](FAQ.md) | Honest answers for makers and hobbyists |
+| [ERROR_CODES.md](ERROR_CODES.md) | Every `CLAVUS_*` code with cause and fix |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Public-safe engineering overview |
+| [SECURITY.md](SECURITY.md) | Local-first privacy, checksums, vulnerability reports |
+| [EULA.md](EULA.md) | Pre-release beta End User Licence Agreement |
+| [CHANGELOG.md](CHANGELOG.md) | User-facing release notes |
+
+Site mirrors: [clavus.dev/docs/features](https://clavus.dev/docs/features) · [clavus.dev/docs/guides](https://clavus.dev/docs/guides) · [clavus.dev/faq](https://clavus.dev/faq) · [clavus.dev/docs/errors](https://clavus.dev/docs/errors) · [clavus.dev/architecture](https://clavus.dev/architecture).
+
+## Founding Maker feedback
+
+Send a short write-up of your first hour with Clavus and you may receive a free **Founding Maker** beta key.
+
+- Email: [hello@clavus.dev](mailto:hello@clavus.dev)
+- Or open a GitHub Issue using the **Beta feedback** template
+
+Please include OS, editor/agent, what worked in the first minute, any formatter false positives, and your honest gut check.
+
+## Licence
+
+Proprietary — All Rights Reserved (EighthNail). Use of the beta is governed by [EULA.md](EULA.md).

@@ -1,0 +1,23 @@
+# Error codes
+
+Every shipped `CLAVUS_*` code, in plain English.
+
+Site: [clavus.dev/docs/errors](https://clavus.dev/docs/errors).
+
+| Code | Meaning | Common cause | Fix |
+| :--- | :--- | :--- | :--- |
+| **`CLAVUS_LOCKED_SPAN`** | A protected piece is frozen; the edit was refused. | Agent or tool tried to change locked code without an unlock. | Ask the human to click **Unlock Piece to Edit**, then retry. After the change, **Re-lock Piece**. |
+| **`CLAVUS_FROZEN_CHECK`** | A Proof Check file is frozen with its protected piece. | Agent tried to edit the coupled test/smoke file while the piece is locked. | Unlock the protected piece first, then edit the check; re-lock when done. |
+| **`CLAVUS_CONTROL_PLANE`** | `.clavus/` and editor hook configs cannot be modified by AI agents. | Agent tried to rewrite `clenched.json`, Cursor hooks, or Claude settings. | Use the Clavus sidebar / menus or your own terminal — not the agent. |
+| **`CLAVUS_SHELL_MUTATION`** | A terminal command targets a protected file. | Shell redirect, `sed`, or similar would mutate locked paths. | Edit unlocked files normally, or ask the human to unlock the target first. |
+| **`CLAVUS_CHECK_FAILED`** | Re-lock was refused because the Proof Check failed. | Assertions failed after an unlock window. | Fix the failing assertion shown in the output, then click **Re-lock** again. |
+| **`CLAVUS_TAG_MISSING`** | The weld comment (`// clavus: <id>` or `# clavus: <id>`) is missing. | Comment deleted or lost in a merge on a span lock. | Restore the comment above the function, or **Unfreeze Piece** if you no longer want protection. |
+| **`CLAVUS_CODE_DRIFTED`** | Protected code changed outside an unlock. | Manual edit, bad merge, or tool wrote inside a lock without unlocking. | Revert with Git, or **Unlock → Re-lock** to accept the new baseline. |
+| **`CLAVUS_FORMATTING_DRIFT`** | Formatting changed inside a lock (for example Prettier or Ruff on save). | Format-on-save rewrote sealed bytes. | Revert the formatting change, **or** Unlock → let the formatter run → Re-lock to accept it. |
+| **`CLAVUS_CHECK_DRIFTED`** | The Proof Check file changed outside an unlock. | Test edited or formatted while still coupled to a locked piece. | Revert the test file, or Unlock → Re-lock the protected piece. |
+| **`CLAVUS_CIRCUIT_BREAKER`** | Credit-Burn Circuit Breaker paused repeated failing edits on a piece. | Agent kept failing against the same protected target. | Open **Visual Inspector** for Likely Root Cause, fix it (often **Unlock Suspect to Fix**), then **Reset Circuit Breaker**. |
+| **`CLAVUS_LICENCE_CAP`** | Free sandbox allows up to 3 protected pieces (existing ones stay active). | Tried to add a 4th lock after trial ended. | **Activate Licence** for unlimited pieces, or unfreeze something you no longer need. |
+| **`CLAVUS_NODE_MISSING`** | Node.js 22+ is required on `PATH`. | `node` missing, too old, or not visible to the editor. | Install Node.js 22 or newer and ensure `node` is on `PATH`, then reload the window. |
+| **`CLAVUS_AGENT_UNLOCK_FORBIDDEN`** | AI agents can add or tighten protections, but cannot unlock, unfreeze, weaken Proof Checks, unlink features, or reset the Circuit Breaker. | Agent tried a loosening CLI/MCP action or shell trick. | Present an **Unlock Proposal** to the human so they unlock intentionally. |
+
+Messages always include Maker-plain guidance; the code in brackets is for search and support.
