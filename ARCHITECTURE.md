@@ -19,13 +19,13 @@ A Proof Check is a real test or smoke command stored with the lock. While the pi
 - agents cannot silently rewrite the check to make it pass,
 - re-lock runs the check and refuses to close the unlock window if it fails.
 
-Quick Freeze skips the check for speed; you can upgrade later with Auto-Check or by attaching an existing file.
+Lock (code-only) skips the check for speed; you can upgrade later with Auto-Check or by attaching an existing file.
 
 ## Native hook enforcement & One-Way Agent Ratchet
 
-Clavus installs native PreToolUse (and related) hooks for **Cursor** and **Claude Code**. Before an agent edit or risky shell mutation lands, the hook asks Clavus whether the change touches sealed code, a frozen check, or the control plane.
+Clavus installs native PreToolUse (and related) hooks for **Cursor** and **Claude Code**. Before an agent edit or risky shell mutation lands, the hook asks Clavus whether the change touches sealed code, a locked check, or the control plane.
 
-Agents may **tighten** (add locks, attach checks, link features, re-lock after you unlocked). Agents may **not** unlock, unfreeze, weaken checks, unlink, reset the breaker, or edit `.clavus/` / hook configs. That asymmetry is the One-Way Agent Ratchet.
+Agents may **tighten** (add locks, attach checks, link features, re-lock after you unlocked). Agents may **not** unlock, remove locks, weaken checks, unlink, reset the breaker, or edit `.clavus/` / hook configs. That asymmetry is the One-Way Agent Ratchet.
 
 ## Glass-Vault diagnosis & deterministic fault localisation
 

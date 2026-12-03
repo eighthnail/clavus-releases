@@ -12,7 +12,7 @@ No. Agents can still **read** the locked code, search it, and run tests. They mu
 
 ### 2. Can Cursor or Claude Code disable Clavus, unlock code, or weaken tests behind my back?
 
-No. Agents are on a **one-way ratchet**: they may add or tighten locks, not unlock, unfreeze, edit Proof Checks, unlink features, reset the Circuit Breaker, or rewrite `.clavus/` / hook configs. Those actions stay human-only.
+No. Agents are on a **one-way ratchet**: they may add or tighten locks, not unlock, remove locks, edit Proof Checks, unlink features, reset the Circuit Breaker, or rewrite `.clavus/` / hook configs. Those actions stay human-only.
 
 ### 3. Won't this slow down fast startup sprints or vibe-coding?
 
@@ -28,7 +28,7 @@ Hooks and the bundled CLI run as Node processes. Node 22+ is the supported runti
 
 ### 6. Which languages are supported in v0.1.0?
 
-**TypeScript**, **JavaScript**, and **Python** (AST-aware piece locks). Other file types are not span-locked in this beta; prefer whole-file freezes only where the product allows, or wait for later language packs.
+**TypeScript**, **JavaScript**, and **Python** (AST-aware piece locks). Other file types are not span-locked in this beta; prefer whole-file locks only where the product allows, or wait for later language packs.
 
 ### 7. Why did Prettier / Ruff trigger a red alert?
 
@@ -48,8 +48,8 @@ Existing protections **stay fully active**. You can keep up to **3** protected p
 
 ### 11. How do I cleanly uninstall Clavus or remove all locks?
 
-1. **Unfreeze All…** (or unfreeze by path) to clear protections.  
-2. Optionally delete `.clavus/` after unfreezing if you no longer need the project state.  
+1. **Remove All Locks** (or remove locks by path) to clear protections.  
+2. Optionally delete `.clavus/` after removing locks if you no longer need the project state.  
 3. Remove or repair hook entries if you installed Shield (or re-run init elsewhere).  
 4. Uninstall the extension from Cursor / VS Code.  
 Licence files under `~/.clavus/` are separate — deactivate or delete only if you intend to.

@@ -12,7 +12,7 @@ Site: [clavus.dev/docs/guides](https://clavus.dev/docs/guides).
 
 1. Turn on the Shield ([QUICKSTART.md](QUICKSTART.md)).
 2. Run **Suggest Priority Locks** and lock only critical bedrock (auth, money paths, parsers, core domain).
-3. Prefer **Quick Freeze Piece** for speed; add **Proof Checks** on the pieces that must never regress.
+3. Prefer **Lock Piece** for speed; add **Proof Checks** on the pieces that must never regress.
 4. Leave the rest of the tree unlocked — vibe freely there.
 5. When you need a cross-cutting change that touches locked files:
    - **Unlock File / Folder…** for that area (or unlock specific pieces),
@@ -27,20 +27,20 @@ You stay in control of the ratchet line. Agents cannot open it for you.
 
 **Attach an existing test**
 
-1. Lock or select a Quick-Frozen piece.
-2. **Lock Piece with Proof Check** (or **Add Proof Check (Auto-Check)** / **Edit Proof Check**).
+1. Lock or select a Lock (code-only) piece.
+2. **Test + Lock Piece…** (or **Add Proof Check (Auto-Check)** / **Edit Proof Check**).
 3. Choose the existing test file (and optional command).
 4. Clavus stores the check path with the lock. While locked, agents cannot edit that check file to cheat.
 
 **Share one test across a folder**
 
-1. Right-click the folder → **Clavus ▸ Freeze & Lock ▸ Lock Folder with Proof Check…**.
+1. Right-click the folder → **Clavus ▸ Lock ▸ Test + Lock Folder…**.
 2. Pick one smoke test that covers the folder’s contract.
-3. Eligible files freeze as whole-file locks sharing that check metadata.
+3. Eligible files lock as whole-file locks sharing that check metadata.
 
 **Generate a smoke check with Auto-Check**
 
-1. Quick Freeze a piece that still has no check.
+1. Lock a piece that still has no check.
 2. **Proof Checks ▸ Add Proof Check (Auto-Check)**.
 3. Clavus generates or wires a minimal smoke check and upgrades the lock.
 4. Keep the generated assertion honest — Auto-Check is a starter, not a full suite.
@@ -104,7 +104,7 @@ Avoid “disable Clavus” as the fix. Prefer unlock → format → re-lock for 
 
 **Verify setup**
 
-1. Freeze a tiny function.
+1. Lock a tiny function.
 2. Ask the agent to edit it **without** unlocking — it should be blocked (`CLAVUS_LOCKED_SPAN`).
 3. Unlock → ask again → edit should proceed → Re-lock.
 4. Open **Visual Inspector** and confirm the piece appears under Protected Pieces.

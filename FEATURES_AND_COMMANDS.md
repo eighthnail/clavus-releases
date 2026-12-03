@@ -8,16 +8,16 @@ Site: [clavus.dev/docs/features](https://clavus.dev/docs/features).
 
 ## Which lock should I use?
 
-| | **Quick Freeze Piece** | **Lock Piece with Proof Check** | **Quick Freeze File / Folder / Project** | **Lock File / Folder with Proof Check** |
+| | **Lock Piece** | **Test + Lock Piece…** | **Lock File / Folder / Project** | **Test + Lock File / Folder…** |
 | :--- | :--- | :--- | :--- | :--- |
 | **What it protects** | One function or class (AST span) under the cursor | Same span, plus a coupled smoke/test file | Whole file, every eligible file in a folder, or the whole project | Same whole-file scope, plus one shared Proof Check |
 | **Inline `// clavus:` / `# clavus:` comment** | Yes — added above the piece | Yes — same weld comment | **No** — whole-file hash only | **No** — whole-file hash only |
 | **Writes `.clavus/clenched.json`** | Yes (`quick_freeze`, span) | Yes (`verified`, span + Proof Check path) | Yes (`quick_freeze`, `scope: file`) | Yes (`verified`, `scope: file` + Proof Check) |
 | **Agent cannot edit the piece** | Yes | Yes | Yes | Yes |
-| **Agent cannot edit / skip the check** | N/A (no check yet) | Yes — check is frozen with the piece | N/A until you add a check | Yes |
-| **Pick when** | Bedrock works; you want speed | Bedrock must keep passing a real assertion | Broad freeze without touching every function | Folder/file must stay green under one shared test |
+| **Agent cannot edit / skip the check** | N/A (no check yet) | Yes — check is locked with the piece | N/A until you add a check | Yes |
+| **Pick when** | Bedrock works; you want speed | Bedrock must keep passing a real assertion | Broad lock without touching every function | Folder/file must stay green under one shared test |
 
-**Rule of thumb:** protect the 10–20% that must not regress with **Proof Checks**; use **Quick Freeze** for everything else that already works; use **file/folder** locks when span-by-span would be busywork.
+**Rule of thumb:** protect the 10–20% that must not regress with **Proof Checks**; use **Lock** for everything else that already works; use **file/folder** locks when span-by-span would be busywork.
 
 ---
 
@@ -25,18 +25,18 @@ Site: [clavus.dev/docs/features](https://clavus.dev/docs/features).
 
 Right-click in the editor or Explorer → **Clavus**. Five submenus:
 
-### Freeze & Lock
+### Lock
 
 | Command | What it does | When to use it | What changes on disk |
 | :--- | :--- | :--- | :--- |
 | **Suggest Priority Locks** | Ranks pieces worth protecting next (local import fan-in, high-impact domains, missing links) | After Shield is on; when you are unsure what to lock first | Read-only until you accept a suggestion; accepting then writes locks / links as chosen |
-| **Quick Freeze Piece** | Freezes the function/class under the cursor | Bedrock works; no test attached yet | Weld comment + `clenched.json` span (`quick_freeze`) |
-| **Lock Piece with Proof Check** | Freezes the span and attaches a Proof Check | You have (or will pick) a test that must keep passing | Weld + `clenched.json` verified lock + Proof Check metadata |
-| **Quick Freeze File** | Freezes the whole file by content hash | File is a unit of bedrock | `clenched.json` file-scope lock; **no** weld comment |
-| **Lock File with Proof Check…** | Whole-file freeze + Proof Check prompt | File must stay green under a named check | File-scope verified lock + Proof Check path |
-| **Quick Freeze Folder…** | Freezes eligible source files under a folder | Module / package boundary | One file-scope lock per eligible file |
-| **Lock Folder with Proof Check…** | Folder freeze with one shared Proof Check | Shared smoke test covers the folder | File-scope verified locks + shared check metadata |
-| **Freeze Entire Project** | Quick-freezes eligible files under the project root | Rare; broad emergency freeze | Many file-scope `quick_freeze` locks |
+| **Lock Piece** | Locks the function/class under the cursor | Bedrock works; no test attached yet | Weld comment + `clenched.json` span (`quick_freeze`) |
+| **Test + Lock Piece…** | Locks the span and attaches a Proof Check | You have (or will pick) a test that must keep passing | Weld + `clenched.json` verified lock + Proof Check metadata |
+| **Lock File** | Locks the whole file by content hash | File is a unit of bedrock | `clenched.json` file-scope lock; **no** weld comment |
+| **Test + Lock File…** | Whole-file lock + Proof Check prompt | File must stay green under a named check | File-scope verified lock + Proof Check path |
+| **Lock Folder…** | Locks eligible source files under a folder | Module / package boundary | One file-scope lock per eligible file |
+| **Test + Lock Folder…** | Folder lock with one shared Proof Check | Shared smoke test covers the folder | File-scope verified locks + shared check metadata |
+| **Lock Entire Project** | Locks eligible files under the project root | Rare; broad emergency lock | Many file-scope `quick_freeze` locks |
 
 ### Unlock & Re-lock
 
@@ -52,18 +52,18 @@ Right-click in the editor or Explorer → **Clavus**. Five submenus:
 
 | Command | What it does | When to use it | What changes on disk |
 | :--- | :--- | :--- | :--- |
-| **Add Proof Check (Auto-Check)** | Upgrades a Quick Freeze: generates or attaches a smoke check | Piece is frozen but has no assertion yet | Lock becomes verified; check file may be created; metadata in `clenched.json` |
+| **Add Proof Check (Auto-Check)** | Upgrades a Lock: generates or attaches a smoke check | Piece is locked but has no assertion yet | Lock becomes verified; check file may be created; metadata in `clenched.json` |
 | **Edit Proof Check** | Points an existing verified lock at a different check / command | Test moved or command changed | Updates Proof Check path/command on the lock |
-| **Remove Proof Check** | Downgrades verified → Quick Freeze | You want freeze without a coupled test | Clears Proof Check fields; weld / freeze remain |
+| **Remove Proof Check** | Downgrades verified → Lock | You want a lock without a coupled test | Clears Proof Check fields; weld / lock remain |
 | **Check All Protections** | Audits every lock for drift, missing files, or broken checks | After merges, formatter runs, or before a release | Read-only audit; may surface alerts (no lock removal) |
 
 ### Remove Protection
 
 | Command | What it does | When to use it | What changes on disk |
 | :--- | :--- | :--- | :--- |
-| **Unfreeze Piece** | Removes protection for one piece | Piece should no longer be locked | Removes lock entry; weld comment should be cleaned up if present |
-| **Unfreeze File / Folder…** | Removes locks under a path | Retiring a module’s protections | Deletes matching lock entries |
-| **Unfreeze All…** | Removes every lock in the project | Clean uninstall of protections (with confirmation) | Clears lock map entries |
+| **Remove Lock** | Removes protection for one piece | Piece should no longer be locked | Removes lock entry; weld comment should be cleaned up if present |
+| **Remove Folder Locks…** | Removes locks under a path | Retiring a module’s protections | Deletes matching lock entries |
+| **Remove All Locks** | Removes every lock in the project | Clean uninstall of protections (with confirmation) | Clears lock map entries |
 
 ### Shield & Connections
 
@@ -110,7 +110,7 @@ AI agents talk to Clavus through **MCP tools** and the editor’s PreToolUse hoo
 
 | Capability | Examples |
 | :--- | :--- |
-| **Tighten protections** | Add span / file / folder locks; upgrade a Quick Freeze with a Proof Check; re-lock after **you** unlocked |
+| **Tighten protections** | Add span / file / folder locks; upgrade a Lock with a Proof Check; re-lock after **you** unlocked |
 | **Link features** | Record connections between protected pieces |
 | **Read-only diagnosis** | Integrity check; Glass-Vault failure diagnosis; priority-lock suggestions; advisory edit check |
 | **Read locked code** | Inspect, search, and run tests — agents are not blind to locked pieces |
@@ -119,7 +119,7 @@ AI agents talk to Clavus through **MCP tools** and the editor’s PreToolUse hoo
 
 | Blocked action | Why |
 | :--- | :--- |
-| Unlock or unfreeze any piece | Only the human opens the ratchet |
+| Unlock or remove any lock | Only the human opens the ratchet |
 | Edit / remove / weaken Proof Checks | Checks stay coupled to the lock |
 | Unlink connected features | Loosening connections is human-only |
 | Reset the Credit-Burn Circuit Breaker | You clear it after fixing the cause |

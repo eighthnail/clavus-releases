@@ -15,7 +15,7 @@ Get Clavus protecting real code in about a minute.
 2. Open your project folder.
 3. Run **Clavus ▸ Shield & Connections ▸ Turn On / Repair Clavus Shield**.
 4. When prompted, click **Reload Window Now**.
-5. Run **Clavus ▸ Freeze & Lock ▸ Suggest Priority Locks** and protect the bedrock that already works.
+5. Run **Clavus ▸ Lock ▸ Suggest Priority Locks** and protect the bedrock that already works.
 
 Shield setup writes `.clavus/clenched.json` (if missing) and installs Cursor / Claude Code hooks so agents honour your locks.
 
@@ -27,7 +27,7 @@ Shield setup writes `.clavus/clenched.json` (if missing) and installs Cursor / C
 4. **Clavus ▸ Unlock & Re-lock ▸ Re-lock Piece**.
 5. If the piece has a Proof Check, Clavus runs it before re-locking — fix failures, then re-lock again.
 
-That loop is intentional: locked code stays frozen until **you** open it.
+That loop is intentional: locked code stays locked until **you** open it.
 
 ## Recommended `.gitignore`
 

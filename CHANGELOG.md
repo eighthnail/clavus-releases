@@ -2,15 +2,28 @@
 
 User-facing notes for public Clavus beta builds.
 
+## v0.1.0-beta.2
+
+### Changed
+
+- Unified Maker naming across Padlock, Visual Inspector, CLI, and public docs: **Lock** (code-only), **Test + Lock** (code + Proof Check), and **Remove Lock** (was Freeze / Quick Freeze / Unfreeze).
+- Submenu **Clavus ▸ Lock**; CodeLens / badges / confirmations match the same vocabulary.
+- CLI primary `clavus remove-lock` / `clavus remove-lock-all` (quiet aliases `unfreeze` / `unfreeze-all` remain for compatibility).
+- On-disk lock modes (`quick_freeze` / `verified`) and VS Code command IDs are unchanged.
+
+### Fixed
+
+- Visual Inspector Maker Reset / Credit-Burn gauge behaviour after Soft-Launch dogfood (`reset-breaker` full wipe).
+
 ## v0.1.0-beta.1
 
 First Soft-Launch Padlock beta for Cursor and VS Code.
 
 ### Added
 
-- **Clavus Padlock** extension with nested menus: Freeze & Lock, Unlock & Re-lock, Proof Checks, Remove Protection, Shield & Connections.
-- **AST-span locks** for TypeScript, JavaScript, and Python, plus **whole-file / folder / project** freezes.
-- **Coupled Proof Checks** and **Auto-Check** upgrade from Quick Freeze.
+- **Clavus Padlock** extension with nested menus: Lock, Unlock & Re-lock, Proof Checks, Remove Protection, Shield & Connections.
+- **AST-span locks** for TypeScript, JavaScript, and Python, plus **whole-file / folder / project** locks.
+- **Coupled Proof Checks** and **Auto-Check** upgrade from Lock to Test + Lock.
 - **Suggest Priority Locks** to rank what to protect next.
 - **Quiet Explorer badges** (`●` / `◐` / `○` / `!`) and **gutter rails** (green / amber / red).
 - **Glass-Vault diagnosis**, Unlock Proposals, **Inspect Alerts**, and **Unlock Suspect to Fix**.
