@@ -7,7 +7,7 @@ Site: [clavus.dev/docs/errors](https://clavus.dev/docs/errors).
 | Code | Meaning | Common cause | Fix |
 | :--- | :--- | :--- | :--- |
 | **`CLAVUS_LOCKED_SPAN`** | A protected piece is locked; the edit was refused. | Agent or tool tried to change locked code without an unlock. | Ask the human to click **Unlock Piece to Edit**, then retry. After the change, **Re-lock Piece**. |
-| **`CLAVUS_FROZEN_CHECK`** | A Proof Check file is locked with its protected piece. | Agent tried to edit the coupled test/smoke file while the piece is locked. | Unlock the protected piece first, then edit the check; re-lock when done. |
+| **`CLAVUS_PROOF_CHECK_LOCKED`** | A Proof Check file is locked with its protected piece. | Agent tried to edit the coupled test/smoke file while the piece is locked. | Unlock the protected piece first, then edit the check; re-lock when done. |
 | **`CLAVUS_CONTROL_PLANE`** | `.clavus/` and editor hook configs cannot be modified by AI agents. | Agent tried to rewrite `clenched.json`, Cursor hooks, or Claude settings. | Use the Clavus sidebar / menus or your own terminal — not the agent. |
 | **`CLAVUS_SHELL_MUTATION`** | A terminal command targets a protected file. | Shell redirect, `sed`, or similar would mutate locked paths. | Edit unlocked files normally, or ask the human to unlock the target first. |
 | **`CLAVUS_CHECK_FAILED`** | Re-lock was refused because the Proof Check failed. | Assertions failed after an unlock window. | Fix the failing assertion shown in the output, then click **Re-lock** again. |

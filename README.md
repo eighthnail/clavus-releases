@@ -1,6 +1,6 @@
 # Clavus — Public Releases
 
-**Clavus** freezes working code so Cursor and Claude cannot break it or cheat your checks.
+**Clavus** locks working code so Cursor and Claude cannot break it or cheat your checks.
 
 This repository is the public beta pack for [clavus.dev](https://clavus.dev): downloadable `.vsix` builds, checksums, and Maker-facing docs. The product runs **entirely on your machine** — your source stays local.
 
@@ -53,7 +53,7 @@ Site mirrors: [clavus.dev/docs/features](https://clavus.dev/docs/features) · [c
 
 Send a short write-up of your first hour with Clavus and you may receive a free **Founding Maker** beta key.
 
-- Email: [ops@eighthnail.com](mailto:ops@eighthnail.com)
+- Email: [hello@clavus.dev](mailto:hello@clavus.dev)
 - Or open a GitHub Issue using the **Beta feedback** template
 
 Please include OS, editor/agent, what worked in the first minute, any formatter false positives, and your honest gut check.

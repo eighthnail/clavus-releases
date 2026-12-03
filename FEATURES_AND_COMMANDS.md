@@ -12,7 +12,7 @@ Site: [clavus.dev/docs/features](https://clavus.dev/docs/features).
 | :--- | :--- | :--- | :--- | :--- |
 | **What it protects** | One function or class (AST span) under the cursor | Same span, plus a coupled smoke/test file | Whole file, every eligible file in a folder, or the whole project | Same whole-file scope, plus one shared Proof Check |
 | **Inline `// clavus:` / `# clavus:` comment** | Yes — added above the piece | Yes — same weld comment | **No** — whole-file hash only | **No** — whole-file hash only |
-| **Writes `.clavus/clenched.json`** | Yes (`quick_freeze`, span) | Yes (`verified`, span + Proof Check path) | Yes (`quick_freeze`, `scope: file`) | Yes (`verified`, `scope: file` + Proof Check) |
+| **Writes `.clavus/clenched.json`** | Yes (`lock`, span) | Yes (`verified`, span + Proof Check path) | Yes (`lock`, `scope: file`) | Yes (`verified`, `scope: file` + Proof Check) |
 | **Agent cannot edit the piece** | Yes | Yes | Yes | Yes |
 | **Agent cannot edit / skip the check** | N/A (no check yet) | Yes — check is locked with the piece | N/A until you add a check | Yes |
 | **Pick when** | Bedrock works; you want speed | Bedrock must keep passing a real assertion | Broad lock without touching every function | Folder/file must stay green under one shared test |
@@ -30,13 +30,13 @@ Right-click in the editor or Explorer → **Clavus**. Five submenus:
 | Command | What it does | When to use it | What changes on disk |
 | :--- | :--- | :--- | :--- |
 | **Suggest Priority Locks** | Ranks pieces worth protecting next (local import fan-in, high-impact domains, missing links) | After Shield is on; when you are unsure what to lock first | Read-only until you accept a suggestion; accepting then writes locks / links as chosen |
-| **Lock Piece** | Locks the function/class under the cursor | Bedrock works; no test attached yet | Weld comment + `clenched.json` span (`quick_freeze`) |
+| **Lock Piece** | Locks the function/class under the cursor | Bedrock works; no test attached yet | Weld comment + `clenched.json` span (`lock`) |
 | **Test + Lock Piece…** | Locks the span and attaches a Proof Check | You have (or will pick) a test that must keep passing | Weld + `clenched.json` verified lock + Proof Check metadata |
 | **Lock File** | Locks the whole file by content hash | File is a unit of bedrock | `clenched.json` file-scope lock; **no** weld comment |
 | **Test + Lock File…** | Whole-file lock + Proof Check prompt | File must stay green under a named check | File-scope verified lock + Proof Check path |
 | **Lock Folder…** | Locks eligible source files under a folder | Module / package boundary | One file-scope lock per eligible file |
 | **Test + Lock Folder…** | Folder lock with one shared Proof Check | Shared smoke test covers the folder | File-scope verified locks + shared check metadata |
-| **Lock Entire Project** | Locks eligible files under the project root | Rare; broad emergency lock | Many file-scope `quick_freeze` locks |
+| **Lock Entire Project** | Locks eligible files under the project root | Rare; broad emergency lock | Many file-scope `lock` locks |
 
 ### Unlock & Re-lock
 

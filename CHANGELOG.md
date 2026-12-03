@@ -6,10 +6,12 @@ User-facing notes for public Clavus beta builds.
 
 ### Changed
 
-- Unified Maker naming across Padlock, Visual Inspector, CLI, and public docs: **Lock** (code-only), **Test + Lock** (code + Proof Check), and **Remove Lock** (was Freeze / Quick Freeze / Unfreeze).
-- Submenu **Clavus ▸ Lock**; CodeLens / badges / confirmations match the same vocabulary.
-- CLI primary `clavus remove-lock` / `clavus remove-lock-all` (quiet aliases `unfreeze` / `unfreeze-all` remain for compatibility).
-- On-disk lock modes (`quick_freeze` / `verified`) and VS Code command IDs are unchanged.
+- Unified Maker naming across Padlock, Visual Inspector, CLI, and public docs: **Lock** (code-only), **Test + Lock** (code + Proof Check), and **Remove Lock**.
+- On-disk lock modes are now `'lock' | 'verified'` (replacing the former code-only mode name).
+- CLI commands are `clavus remove-lock` / `clavus remove-lock-all` only — legacy aliases removed.
+- Padlock command IDs renamed to `clavus.lockPiece`, `clavus.testAndLockPiece`, `clavus.removeLock`, `clavus.removeFileLocks`, `clavus.removeFolderLocks`, `clavus.removeAllLocks`, and matching Test + Lock file/folder ids.
+- Error code **`CLAVUS_PROOF_CHECK_LOCKED`** replaces the former Proof Check lock code.
+- Submenu **Clavus ▸ Lock** / **Remove Locks**; CodeLens / badges / confirmations match the same vocabulary.
 
 ### Fixed
 
@@ -21,7 +23,7 @@ First Soft-Launch Padlock beta for Cursor and VS Code.
 
 ### Added
 
-- **Clavus Padlock** extension with nested menus: Lock, Unlock & Re-lock, Proof Checks, Remove Protection, Shield & Connections.
+- **Clavus Padlock** extension with nested menus: Lock, Unlock & Re-lock, Proof Checks, Remove Locks, Shield & Connections.
 - **AST-span locks** for TypeScript, JavaScript, and Python, plus **whole-file / folder / project** locks.
 - **Coupled Proof Checks** and **Auto-Check** upgrade from Lock to Test + Lock.
 - **Suggest Priority Locks** to rank what to protect next.

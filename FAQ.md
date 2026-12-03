@@ -56,4 +56,4 @@ Licence files under `~/.clavus/` are separate — deactivate or delete only if y
 
 ### 12. How do I report a bug or claim a Founding Maker beta key?
 
-Email [ops@eighthnail.com](mailto:ops@eighthnail.com) or open a GitHub Issue with the beta feedback template. Include OS, editor/agent, first-minute experience, formatter false positives, and an honest gut check — that is enough to request a Founding Maker key.
+Email [hello@clavus.dev](mailto:hello@clavus.dev) or open a GitHub Issue with the beta feedback template. Include OS, editor/agent, first-minute experience, formatter false positives, and an honest gut check — that is enough to request a Founding Maker key.
