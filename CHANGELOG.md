@@ -2,6 +2,12 @@
 
 User-facing notes for public Clavus beta builds.
 
+## v0.1.0-beta.3
+### Changed & Improved
+- Unified lock terminology across the extension, CLI, Visual Inspector, and docs (`Lock`, `Test + Lock`, `Unlock to Edit`, `Remove Lock`).
+- Narrowed keystroke refresh to the active editor with per-refresh read caching for smoother typing on large repositories.
+- Reduced `.vsix` bundle footprint (`405 KB`) via safe build minification while keeping readable stack traces.
+
 ## v0.1.0-beta.2
 
 ### Changed
