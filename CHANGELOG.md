@@ -2,11 +2,12 @@
 
 User-facing notes for public Clavus beta builds.
 
-## v0.1.0-beta.3
+## v0.1.3 (Beta 3 · Pre-Release)
 ### Changed & Improved
-- Unified lock terminology across the extension, CLI, Visual Inspector, and docs (`Lock`, `Test + Lock`, `Unlock to Edit`, `Remove Lock`).
+- Unified terminology across the extension, CLI, Visual Inspector, and docs (`Lock`, `Test + Lock`, `Unlock to Edit`, `Remove Lock`).
 - Narrowed keystroke refresh to the active editor with per-refresh read caching for smoother typing on large repositories.
-- Reduced `.vsix` bundle footprint (`405 KB`) via safe build minification while keeping readable stack traces.
+- Reduced `.vsix` bundle footprint (`405 KB`) via safe minification while preserving readable stack traces.
+- Packaged with the official VS Code `--pre-release` badge (`clavus-padlock-0.1.3.vsix`).
 
 ## v0.1.0-beta.2
 
