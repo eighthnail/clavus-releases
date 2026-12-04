@@ -1,12 +1,14 @@
 # Clavus — Public Releases
 
-**Clavus** locks working code so Cursor and Claude cannot break it or cheat your checks.
+**Clavus** is a local-first deterministic padlock for AI coding agents — lock working code so agents cannot break it or cheat your checks.
+
+Works today with Cursor, Claude Code, and VS Code · TypeScript, JavaScript, and Python.
 
 This repository is the public beta pack for [clavus.dev](https://clavus.dev): downloadable `.vsix` builds, checksums, and Maker-facing docs. The product runs **entirely on your machine** — your source stays local.
 
 ## Beta overview
 
-- **Padlock extension** for Cursor and VS Code (`clavus-padlock`).
+- **`.vsix` + Shield hooks** (`clavus-padlock`) — install in Cursor or VS Code; Shield wires Cursor and Claude Code hooks.
 - **AST-aware locks** for TypeScript, JavaScript, and Python — piece, file, folder, or whole project.
 - **Coupled Proof Checks** so agents cannot silently skip or rewrite your smoke tests.
 - **One-Way Agent Ratchet** — AI can tighten protection; only you unlock or remove it.
@@ -53,7 +55,7 @@ Site mirrors: [clavus.dev/docs/features](https://clavus.dev/docs/features) · [c
 
 Send a short write-up of your first hour with Clavus and you may receive a free **Founding Maker** beta key.
 
-- Email: [hello@clavus.dev](mailto:hello@clavus.dev)
+- Email: [ops@eighthnail.com](mailto:ops@eighthnail.com)
 - Or open a GitHub Issue using the **Beta feedback** template
 
 Please include OS, editor/agent, what worked in the first minute, any formatter false positives, and your honest gut check.

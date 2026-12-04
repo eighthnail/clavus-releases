@@ -35,4 +35,4 @@ In one short paragraph: would you keep Clavus on a real project this week? Why o
 
 ---
 
-Optional: logs, screenshots, or a tiny repro. Email alternative: hello@clavus.dev
+Optional: logs, screenshots, or a tiny repro. Email alternative: ops@eighthnail.com

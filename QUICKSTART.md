@@ -2,6 +2,8 @@
 
 Get Clavus protecting real code in about a minute.
 
+Works today with Cursor, Claude Code, and VS Code · TypeScript, JavaScript, and Python.
+
 ## Prerequisites
 
 - **Cursor** or **VS Code** (recent enough for modern extensions)

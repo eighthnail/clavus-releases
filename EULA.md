@@ -3,7 +3,7 @@
 **Software:** Clavus (`v0.1.x` beta)  
 **Licensor:** EighthNail  
 **Site:** [https://clavus.dev](https://clavus.dev)  
-**Contact:** [hello@clavus.dev](mailto:hello@clavus.dev)  
+**Contact:** [ops@eighthnail.com](mailto:ops@eighthnail.com)  
 **Governing law:** England and Wales
 
 By installing or using the Software, you agree to this Agreement. If you do not agree, do not install or use the Software.

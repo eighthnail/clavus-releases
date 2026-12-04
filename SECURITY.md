@@ -41,7 +41,7 @@ Install only if the hash matches the published sum for that filename.
 
 ## Vulnerability reporting
 
-Email **[hello@clavus.dev](mailto:hello@clavus.dev)** with:
+Email **[ops@eighthnail.com](mailto:ops@eighthnail.com)** with:
 
 - Clavus / `.vsix` version
 - OS and editor/agent

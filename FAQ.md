@@ -18,9 +18,9 @@ No. Agents are on a **one-way ratchet**: they may add or tighten locks, not unlo
 
 Only if you lock everything. Lock the **10–20% bedrock**; leave the rest free. Use **Unlock File / Folder** + **Re-lock All** for intentional refactors. See [Guide 1](HOW_TO_GUIDES.md#guide-1-the-startup-sprint-ratchet).
 
-### 4. Does Clavus send my code to the cloud or burn extra LLM tokens?
+### 4. Does Clavus send my code to the cloud or burn extra agent tokens?
 
-Clavus enforcement and the Visual Inspector are **local-first**. Your project source is not uploaded by Clavus for locking or diagnosis. Licence activation talks to the licence portal with a key — not your repository. Clavus does not call an LLM of its own; the Credit-Burn breaker exists to **stop** agents burning tokens on stuck loops.
+Clavus enforcement and the Visual Inspector are **local-first**. Your project source is not uploaded by Clavus for locking or diagnosis. Licence activation talks to the licence portal with a key — not your repository. Clavus does not run its own coding agent; the Credit-Burn breaker exists to **stop** agents burning tokens on stuck loops.
 
 ### 5. Why does Clavus require Node.js 22+?
 
@@ -56,4 +56,4 @@ Licence files under `~/.clavus/` are separate — deactivate or delete only if y
 
 ### 12. How do I report a bug or claim a Founding Maker beta key?
 
-Email [hello@clavus.dev](mailto:hello@clavus.dev) or open a GitHub Issue with the beta feedback template. Include OS, editor/agent, first-minute experience, formatter false positives, and an honest gut check — that is enough to request a Founding Maker key.
+Email [ops@eighthnail.com](mailto:ops@eighthnail.com) or open a GitHub Issue with the beta feedback template. Include OS, editor/agent, first-minute experience, formatter false positives, and an honest gut check — that is enough to request a Founding Maker key.
