@@ -2,6 +2,18 @@
 
 User-facing notes for public Clavus beta builds.
 
+## v0.1.4 (Beta 4 · Pre-Release)
+### Added
+- **2-Click Batch Unlock Proposals:** Agents can queue exact affected locks via `propose_unlock_batch` / `propose-unlock` (and blocked edits auto-capture into the queue) so you can review and selectively unlock only what's needed in one checklist instead of unlocking everything.
+- **Visual Inspector Overhaul:** Native secure IDE Webview tab (`Clavus: Open Visual Inspector`) plus read-only browser mode (`127.0.0.1`), multi-field instant search with subgraph isolation, interactive SVG blast-radius map, forensic Detail Drawer, and top Posture & Shield Saves strip. Clicks explore freely inside the Inspector and only jump to code when you click **Open in Editor**.
+- **Cursor `beforeMCPExecution` Hook:** Blocks third-party MCP tools from mutating locked spans, Proof Checks, or control-plane files.
+
+### Security & Reliability
+- **Upgrade-Safe Hook Path:** Syncs the bundled CLI runtime to `~/.clavus/bin/clavus.mjs` and automatically repairs stale versioned extension paths on startup so upgrades never lock you out.
+- **Fail-Closed Hardening:** Strips UTF-8 BOM on manifest reads, fails closed (`exit 2`) on corrupt lockfiles or malformed hook payloads, canonicalises symlinks on path checks, protects `~/.clavus/` and user-global harness configs, gates Proof Check commands in untrusted workspaces, and scrubs secrets with 2,000-line rotation in `.clavus/events.jsonl`.
+- **Leaner Hardened Bundle:** Full minification with zero shipped source maps (`~408 KB` `.vsix`).
+- **Unified 3-Lock Free Sandbox:** TypeScript, JavaScript, and Python all remain available in the 3-lock Free Sandbox (Zero-Hostage intact); unlimited locks, `Suggest Priority Locks`, the Credit-Burn Circuit Breaker, and live Inspector telemetry require an active trial or Maker licence.
+
 ## v0.1.3 (Beta 3 · Pre-Release)
 ### Changed & Improved
 - Unified terminology across the extension, CLI, Visual Inspector, and docs (`Lock`, `Test + Lock`, `Unlock to Edit`, `Remove Lock`).
