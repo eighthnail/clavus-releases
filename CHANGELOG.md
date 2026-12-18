@@ -2,6 +2,33 @@
 
 User-facing notes for public Clavus beta builds.
 
+## v0.1.7 (Beta 7 · Pre-Release)
+
+### Added
+- **Hobbyist default:** Unkeyed installs start on Hobbyist (free forever) with up to 3 protected pieces. Existing locks stay fully active.
+- **Timed CLV1 keys:** Activate a Pro, Pro+ (Swarm), or Teams key offline with `clavus licence activate <key>`. Expired or invalid keys return to Hobbyist without clearing locks.
+- **Marketplace listing:** Clearer plan copy for Hobbyist, Pro, Pro+ (Swarm), Teams, and Enterprise. Pricing coming soon via clavus.dev, Discord, or Ko-fi.
+
+## v0.1.6 (Beta 6 · Pre-Release)
+
+### Added
+- **Inline `@clavus` directives:** ESLint-style `// @clavus [group#id]: path -- description` tags with IDE autocomplete and cursor-jump insertion so you can wire protections without leaving the editor.
+- **Wired Red / Green Test + Lock:** Keep the code locked and the test path wired while you fix a failing Proof Check, then re-verify to seal when green.
+- **Inspector group filters:** Chainable group and tag chips with Highlight / Isolate so you can focus one feature lane on the Visual Inspector map.
+- **Auto-detected multi-agent pause:** When more than one AI agent is editing the same repo, Clavus pauses conflicting edits and offers Enable Once, Always On, or Not Now for Swarm Management.
+- **Hardening polish:** Local script-dropper shell guard, no-open-project Padlock guard, self-healing CLI / hook upgrades, and a macOS symlink CLI fix so Shield keeps running after upgrades.
+
+## v0.1.5 (Beta 5 · Pre-Release)
+
+### Added
+- **Harder Shield:** Fail-closed hooks, atomic lock writes, safer path checks, trusted Proof Check gates, and tighter supply-chain / `.vsix` hygiene for upgrades.
+- **Smarter Proof Checks:** Advisory weak-check lint, Contract Card (`clavus check-proof`), optional project test policy, and a human-only strength probe in an isolated Git worktree.
+- **Agent Protocol on Shield init:** Turn On / Repair Clavus Shield writes Cursor and Claude Code rules that steer agents to propose unlocks instead of thrashing locked code.
+- **Project map & context:** Human-only `clavus index` / `clavus search`, clearer Suggest Priority Locks, and locked-piece context assembly for agents (`clavus context`).
+- **Optional OS write protection:** Project OS policy can seal locked files on Windows and merge Claude deny-write rules, with honest Code Sealed / Shell-Kernel Enforced posture.
+- **Multi-agent coordination:** File leases across worktrees, conflict pause when agents collide, unified unlock inbox, and human `clavus swarm` controls.
+- **Visual Inspector upgrade:** Shared graph UI in the IDE webview and read-only localhost browser — shield tiers, swarm traffic view, unlock blast preview, and confirm-before-mutate actions.
+
 ## v0.1.4 (Beta 4 · Pre-Release)
 ### Added
 - **2-Click Batch Unlock Proposals:** Agents can queue exact affected locks via `propose_unlock_batch` / `propose-unlock` (and blocked edits auto-capture into the queue) so you can review and selectively unlock only what's needed in one checklist instead of unlocking everything.

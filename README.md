@@ -12,7 +12,7 @@ This repository is the public beta pack for [clavus.dev](https://clavus.dev): do
 - **AST-aware locks** for TypeScript, JavaScript, and Python — piece, file, folder, or whole project.
 - **Coupled Proof Checks** so agents cannot silently skip or rewrite your smoke tests.
 - **One-Way Agent Ratchet** — AI can tighten protection; only you unlock or remove it.
-- **14-day Reverse Trial**, then a free 3-lock sandbox. Existing protections are never auto-cleared (**Zero-Hostage Promise**).
+- **Hobbyist (free forever)** — 3 protected pieces. Existing protections are never auto-cleared (**Zero-Hostage Promise**). Pro and Pro+ (Swarm) keys unlock unlimited pieces.
 
 ## Download & verify
 
