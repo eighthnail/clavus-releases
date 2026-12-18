@@ -31,10 +31,10 @@ Every public release should publish `SHA256SUMS.txt` next to the `.vsix`.
 
 ```bash
 # Windows (PowerShell)
-Get-FileHash .\clavus-padlock-0.1.0.vsix -Algorithm SHA256
+Get-FileHash .\clavus-0.1.7.vsix -Algorithm SHA256
 
 # macOS / Linux
-shasum -a 256 clavus-padlock-0.1.0.vsix
+shasum -a 256 clavus-0.1.7.vsix
 ```
 
 Install only if the hash matches the published sum for that filename.

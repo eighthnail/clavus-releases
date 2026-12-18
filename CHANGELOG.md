@@ -9,6 +9,9 @@ User-facing notes for public Clavus beta builds.
 - **Timed CLV1 keys:** Activate a Pro, Pro+ (Swarm), or Teams key offline with `clavus licence activate <key>`. Expired or invalid keys return to Hobbyist without clearing locks.
 - **Marketplace listing:** Clearer plan copy for Hobbyist, Pro, Pro+ (Swarm), Teams, and Enterprise. Pricing coming soon via clavus.dev, Discord, or Ko-fi.
 
+### Changed
+- **Extension identity:** Marketplace package is `clavus` (`eighthnail.clavus`), display name **Clavus — AI Code Guard**. Download `clavus-*.vsix` for this and later builds.
+
 ## v0.1.6 (Beta 6 · Pre-Release)
 
 ### Added

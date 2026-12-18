@@ -8,7 +8,7 @@ This repository is the public beta pack for [clavus.dev](https://clavus.dev): do
 
 ## Beta overview
 
-- **`.vsix` + Shield hooks** (`clavus-padlock`) — install in Cursor or VS Code; Shield wires Cursor and Claude Code hooks.
+- **`.vsix` + Shield hooks** (`clavus`) — install in Cursor or VS Code; Shield wires Cursor and Claude Code hooks.
 - **AST-aware locks** for TypeScript, JavaScript, and Python — piece, file, folder, or whole project.
 - **Coupled Proof Checks** so agents cannot silently skip or rewrite your smoke tests.
 - **One-Way Agent Ratchet** — AI can tighten protection; only you unlock or remove it.
@@ -17,18 +17,18 @@ This repository is the public beta pack for [clavus.dev](https://clavus.dev): do
 ## Download & verify
 
 1. Open the **Releases** tab on this repository.
-2. Download the latest `clavus-padlock-*.vsix` for your beta tag.
+2. Download the latest `clavus-*.vsix` for your beta tag.
 3. Download `SHA256SUMS.txt` from the same release.
 4. Verify the archive before install:
 
 ```bash
 # Windows (PowerShell)
-Get-FileHash .\clavus-padlock-0.1.0.vsix -Algorithm SHA256
+Get-FileHash .\clavus-0.1.7.vsix -Algorithm SHA256
 # Compare the hash to the matching line in SHA256SUMS.txt
 
 # macOS / Linux
-shasum -a 256 clavus-padlock-0.1.0.vsix
-# or: sha256sum clavus-padlock-0.1.0.vsix
+shasum -a 256 clavus-0.1.7.vsix
+# or: sha256sum clavus-0.1.7.vsix
 ```
 
 5. In Cursor or VS Code: **Extensions → … → Install from VSIX…** and choose the verified file.
