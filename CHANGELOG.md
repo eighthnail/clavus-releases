@@ -2,6 +2,21 @@
 
 User-facing notes for public Clavus beta builds.
 
+## v0.1.9 (Preview)
+
+### Changed
+- **Standard Preview release channel:** Packaged without `--pre-release` so Marketplace users get a one-click **Install** button while the **Preview** badge remains visible.
+- **Plain-hyphen display title:** Updated the Marketplace display name to **Clavus - Deterministic AI Guardrails** with refreshed categories and discovery keywords.
+- **Refreshed Marketplace README:** Updated setup copy for one-click Marketplace install, added OS-kernel protection (Pro) and Multi-agent Swarm leases & Auto-Detect Swarm (Pro+) feature notes, and added a Tiers & Privacy summary.
+
+### Added
+- **Bundled Marketplace Changelog tab:** Shipped `CHANGELOG.md` inside the extension package so release notes render natively on the Marketplace Changelog tab.
+
+## v0.1.8 (Preview)
+
+### Fixed
+- **Display title encoding:** Corrected UTF-8 dash rendering in the extension display name and Marketplace README heading.
+
 ## v0.1.7 (Beta 7 · Pre-Release)
 
 ### Added
