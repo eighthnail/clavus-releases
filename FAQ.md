@@ -42,9 +42,9 @@ Multi-step Padlock prompts are **safe-cancel**: cancelling aborts the incomplete
 
 **Yes.** That file is the shared lock map. Ignore volatile files like `.clavus/events.jsonl` and `.clavus/runtime_state.json`. See the snippet in [QUICKSTART.md](QUICKSTART.md).
 
-### 10. What happens when my 14-day trial ends? (Zero-Hostage Promise)
+### 10. What happens on Hobbyist, or when a timed key expires? (Zero-Hostage Promise)
 
-Existing protections **stay fully active**. You can keep up to **3** protected pieces in the free sandbox; new locks beyond that need a Maker licence. Nothing is wiped, disabled, or held hostage.
+Existing protections **stay fully active**. Hobbyist (free forever) keeps up to **3** protected pieces; new locks beyond that need a Pro or Pro+ (Swarm) key. If a timed key expires, Clavus returns to Hobbyist. Nothing is wiped, disabled, or held hostage. Activate with `clavus licence activate <key>` or [clavus.dev](https://clavus.dev).
 
 ### 11. How do I cleanly uninstall Clavus or remove all locks?
 

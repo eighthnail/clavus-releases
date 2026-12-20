@@ -57,6 +57,8 @@ Right-click in the editor or Explorer → **Clavus**. Five submenus:
 | **Remove Proof Check** | Downgrades verified → Lock | You want a lock without a coupled test | Clears Proof Check fields; weld / lock remain |
 | **Check All Protections** | Audits every lock for drift, missing files, or broken checks | After merges, formatter runs, or before a release | Read-only audit; may surface alerts (no lock removal) |
 
+CLI helpers: `clavus check-proof <file>` prints a plain summary of a Proof Check (names, assertion count, and any weak-check notes). `clavus probe-strength <lockId>` is a human-only command that measures whether the Proof Check notices small changes, using an isolated Git copy and leaving your working files untouched.
+
 ### Remove Protection
 
 | Command | What it does | When to use it | What changes on disk |

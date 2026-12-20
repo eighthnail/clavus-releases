@@ -2,6 +2,17 @@
 
 User-facing notes for public Clavus beta builds.
 
+## 0.1.10 - 2026-12-20
+
+### Added
+- **Standalone npm CLI (`@eighthnail/clavus`):** Shipped a zero-dependency standalone npm package with `clavus --version`, clean localhost and OSC 8 Visual Inspector URLs for remote terminals (Ghostty, Rex, tmux, SSH), and clean `SIGINT` shutdown.
+- **Cross-platform hook launchers & Doctor:** Added `clavus-hook` and `clavus-hook.cmd` launchers with automatic Node.js 22+ detection (`nvm`, `fnm`, `volta`, `mise`, and Homebrew fallback) and clear `[CLAVUS_NODE_MISSING]` diagnostics, plus `clavus doctor` (`Clavus: Run Doctor` in the editor) and a Node 22+ preflight in **Turn On / Repair Clavus Shield**.
+- **GitHub Copilot `PreToolUse` compatibility:** Added tool-name and camelCase payload support for GitHub Copilot `PreToolUse` hooks.
+- **Terminal multiplexer guard, Spec Preset & Proof Linter:** Added a terminal multiplexer escape guard (`tmux`, `rex`, `screen`), a one-click Spec & Guardrail Lock Preset (`clavus lock --preset specs`), and anti-escape Proof Linter checks (`sorry`, `axiom`, `Admitted`, `eslint-disable`, `@ts-ignore`, `# type: ignore`, `# noqa`).
+
+### Changed & Fixed
+- **Shell-guard & editor polish:** Fixed benign `2>&1` shell-guard handling, added **Dismiss** and **Dismiss All** for pending Unlock Proposals, switched Visual Inspector edges to calm static styling with single-click node lineage isolation, debounced the upgrade Reload Window prompt, added a gentle 10-20% Bedrock nudge on large untested folder locks, and added native Marketplace Sponsor (Ko-fi) and Q&A (Discord) links.
+
 ## v0.1.9 (Preview)
 
 ### Changed
@@ -25,7 +36,7 @@ User-facing notes for public Clavus beta builds.
 - **Marketplace listing:** Clearer plan copy for Hobbyist, Pro, Pro+ (Swarm), Teams, and Enterprise. Pricing coming soon via clavus.dev, Discord, or Ko-fi.
 
 ### Changed
-- **Extension identity:** Marketplace package is `clavus` (`eighthnail.clavus`), display name **Clavus — AI Code Guard**. Download `clavus-*.vsix` for this and later builds.
+- **Extension identity:** Marketplace package is `clavus` (`eighthnail.clavus`), display name **Clavus - AI Code Guard**. Download `clavus-*.vsix` for this and later builds.
 
 ## v0.1.6 (Beta 6 · Pre-Release)
 
@@ -45,7 +56,7 @@ User-facing notes for public Clavus beta builds.
 - **Project map & context:** Human-only `clavus index` / `clavus search`, clearer Suggest Priority Locks, and locked-piece context assembly for agents (`clavus context`).
 - **Optional OS write protection:** Project OS policy can seal locked files on Windows and merge Claude deny-write rules, with honest Code Sealed / Shell-Kernel Enforced posture.
 - **Multi-agent coordination:** File leases across worktrees, conflict pause when agents collide, unified unlock inbox, and human `clavus swarm` controls.
-- **Visual Inspector upgrade:** Shared graph UI in the IDE webview and read-only localhost browser — shield tiers, swarm traffic view, unlock blast preview, and confirm-before-mutate actions.
+- **Visual Inspector upgrade:** Shared graph UI in the IDE webview and read-only localhost browser - shield tiers, swarm traffic view, unlock blast preview, and confirm-before-mutate actions.
 
 ## v0.1.4 (Beta 4 · Pre-Release)
 ### Added
@@ -74,7 +85,7 @@ fail-closed per-lock manifest validation (CLAVUS_CORRUPT_MANIFEST on any invalid
 
 - Unified Maker naming across Padlock, Visual Inspector, CLI, and public docs: **Lock** (code-only), **Test + Lock** (code + Proof Check), and **Remove Lock**.
 - On-disk lock modes are now `'lock' | 'verified'` (replacing the former code-only mode name).
-- CLI commands are `clavus remove-lock` / `clavus remove-lock-all` only — legacy aliases removed.
+- CLI commands are `clavus remove-lock` / `clavus remove-lock-all` only - legacy aliases removed.
 - Padlock command IDs renamed to `clavus.lockPiece`, `clavus.testAndLockPiece`, `clavus.removeLock`, `clavus.removeFileLocks`, `clavus.removeFolderLocks`, `clavus.removeAllLocks`, and matching Test + Lock file/folder ids.
 - Error code **`CLAVUS_PROOF_CHECK_LOCKED`** replaces the former Proof Check lock code.
 - Submenu **Clavus ▸ Lock** / **Remove Locks**; CodeLens / badges / confirmations match the same vocabulary.
@@ -97,8 +108,8 @@ First Soft-Launch Padlock beta for Cursor and VS Code.
 - **Glass-Vault diagnosis**, Unlock Proposals, **Inspect Alerts**, and **Unlock Suspect to Fix**.
 - **Credit-Burn Circuit Breaker** with Visual Inspector Likely Root Cause.
 - **Link / Unlink Connected Pieces** with Auto-Link for detected import connections.
-- **Visual Inspector** on localhost — Protected Pieces, Connected Features, Live Shield Log.
-- **One-Way Agent Ratchet** — agents may tighten only; humans unlock.
+- **Visual Inspector** on localhost - Protected Pieces, Connected Features, Live Shield Log.
+- **One-Way Agent Ratchet** - agents may tighten only; humans unlock.
 - **14-day Reverse Trial** → free 3-lock sandbox with **Zero-Hostage** behaviour (existing locks stay active).
 - Canonical **`CLAVUS_*`** error codes with Maker-plain messages.
 - Dual harness Shield install for **Cursor** and **Claude Code**.
@@ -106,5 +117,5 @@ First Soft-Launch Padlock beta for Cursor and VS Code.
 ### Known beta limits
 
 - Languages beyond TS / JS / Python are not span-locked in this build.
-- Format-on-save inside locks surfaces as formatting drift by design — unlock or revert.
+- Format-on-save inside locks surfaces as formatting drift by design - unlock or revert.
 - Use Git; this is a pre-release beta ([EULA.md](EULA.md)).
