@@ -2,6 +2,11 @@
 
 User-facing notes for public Clavus beta builds.
 
+## 0.1.11 - 2026-12-20
+
+### Changed
+- **Community links:** Marketplace Q&A and the standalone `@eighthnail/clavus` npm CLI README now link to the permanent `https://clavus.dev/discord` redirect.
+
 ## 0.1.10 - 2026-12-20
 
 ### Added
