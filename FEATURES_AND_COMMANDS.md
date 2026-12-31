@@ -122,6 +122,10 @@ The shell guard allows a read-only copy of a locked file into another open folde
 
 `clavus guide --agent` prints a short read-only contract: allowed commands, lock counts, and how to send an Unlock Proposal. Add `--json` for a machine-readable copy. MCP exposes the same contract at `clavus://contract`. Agents may run `guide`. They still cannot attach Proof Check commands.
 
+### Human terminal repair
+
+In your own terminal, `clavus doctor` reports hook runtime, project path, and lock-file health. `clavus doctor --fix` is human-only: it syncs a stale hook runtime and repairs stale workspace `--project` hook paths. AI agents cannot run `--fix`.
+
 ### What AI agents **can** do
 
 | Capability | Examples |
@@ -140,6 +144,7 @@ The shell guard allows a read-only copy of a locked file into another open folde
 | Attach Proof Check commands (`--check` / `--cmd`) | Only the human names the command that must keep passing |
 | Unlink connected features | Loosening connections is human-only |
 | Reset the Credit-Burn Circuit Breaker | You clear it after fixing the cause |
+| Run `clavus doctor --fix` | Runtime sync and stale hook path repair stay human-only |
 | Edit `.clavus/` or editor hook configs | Control plane is immutable for agents |
 | Disable Clavus by rewriting hooks from the agent | Fail-closed shell + control-plane guards |
 

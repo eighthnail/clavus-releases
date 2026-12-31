@@ -19,7 +19,7 @@ Site: [clavus.dev/docs/errors](https://clavus.dev/docs/errors).
 | **`CLAVUS_CIRCUIT_BREAKER`** | Credit-Burn Circuit Breaker paused repeated failing edits on a piece. | Agent kept failing against the same protected target. | Open **Visual Inspector** for Likely Root Cause, fix it (often **Unlock Suspect to Fix**), then **Reset Circuit Breaker**. |
 | **`CLAVUS_LICENCE_CAP`** | Hobbyist allows up to 3 protected pieces (existing ones stay active). | Tried to add a 4th lock on Hobbyist. | **Activate Licence** for unlimited pieces, or remove a lock you no longer need. |
 | **`CLAVUS_LICENCE_REQUIRED`** | This feature needs a Pro or Pro+ (Swarm) key. | Suggest Priority Locks (or similar) on Hobbyist. | Run `clavus licence activate <key>` or **Activate Licence** in the sidebar. Existing locks stay fully active. |
-| **`CLAVUS_CORRUPT_MANIFEST`** | The Clavus lock file exists but could not be read. | Corrupt or invalid `.clavus/clenched.json`. | Restore from Git or rebuild protections with `clavus init` - edits stay blocked until it is fixed. |
+| **`CLAVUS_CORRUPT_MANIFEST`** | The Clavus lock file exists but could not be read. | Corrupt or invalid `.clavus/clenched.json`. Messages can include `diagnosticReason` (see Manifest diagnostics below). | Restore from Git or rebuild protections with `clavus init` - edits stay blocked until it is fixed. If `diagnosticReason` is `git_merge_conflict`, resolve the Git conflict markers first, then re-seal. |
 | **`CLAVUS_MANIFEST_TAMPERED`** | The Clavus lock file signature does not match, or a sealed signature was removed. Messages include `manifestPath`, `keyPath` when a key file is involved, and `diagnosticReason` (plain reason plus the short code). | Someone edited `.clavus/clenched.json` outside Clavus, swapped or removed the project public key, or stripped the seal while the project is marked sealed. | Run `clavus doctor --project <dir>` and `clavus check` to read those fields. Restore `.clavus/clenched.json` from Git, or ask the human who sealed this project to re-lock from a trusted copy. |
 | **`CLAVUS_COMMAND_APPROVAL_REQUIRED`** | A Proof Check command is not approved for this project. | The command is in `clenched.json` but missing from the local approved-commands list (for example after a Git pull). | Run `clavus trust-checks` in your own terminal to approve the listed Proof Check commands. |
 | **`CLAVUS_UNTRUSTED_WORKSPACE`** | Proof Check commands only run in a Trusted Workspace. | Untrusted folder, `--no-commands`, or `CLAVUS_UNTRUSTED_WORKSPACE=1`. | Trust the folder in your editor, or lock without running the command for now. |
@@ -29,5 +29,13 @@ Site: [clavus.dev/docs/errors](https://clavus.dev/docs/errors).
 | **`CLAVUS_SWARM_LEASE_CONFLICT`** | Another agent already holds an edit lease on this file (or a contract dependency). | Two agents tried to edit the same path or a coupled contract at once. | Wait for the lease to expire, or work on an independent module. The human can release a lease with `clavus swarm release`. |
 | **`CLAVUS_SWARM_CONFLICT_PAUSE`** | Swarm Conflict Pause: agents kept colliding on the same contested file. | Two or more agents alternated edits or failures on one path. | Both agents must pause. Ask the human to run `clavus swarm reset` after deciding who should edit next. |
 | **`CLAVUS_SWARM_APPROVAL_PENDING`** | Multiple AI agents were detected; edits are paused until Swarm Management is enabled. | Two or more agents are active in the same repo and Swarm is not yet Once/Always On. | In the editor choose Enable Once or Always On, or run `clavus swarm enable` / `clavus swarm respond once|always|snooze` in your own terminal. |
+
+## Manifest diagnostics
+
+When the lock file cannot be trusted, Clavus reports `CLAVUS_CORRUPT_MANIFEST` or `CLAVUS_MANIFEST_TAMPERED` and a short `diagnosticReason`.
+
+| Reason | Meaning | Fix |
+| :--- | :--- | :--- |
+| **`git_merge_conflict`** | Git merge conflict markers are still in `.clavus/clenched.json`. | Resolve the conflict markers in `.clavus/clenched.json`, then re-seal (for example by locking or re-locking from a trusted copy). Edits stay blocked until the lock file is readable and sealed again. |
 
 Messages always include Maker-plain guidance; the code in brackets is for search and support.

@@ -33,13 +33,16 @@ That loop is intentional: locked code stays locked until **you** open it.
 
 ## Recommended `.gitignore`
 
-Track the lock map; ignore volatile local state and generated hook configs if your team regenerates them from Shield:
+Track the lock map, line-ending attributes, and public verification key; ignore volatile local state and generated hook configs if your team regenerates them from Shield:
 
 ```gitignore
-# Clavus — track the lock map
+# Clavus - track the lock map, line-ending attributes, and public verification key
 !.clavus/
 .clavus/*
 !.clavus/clenched.json
+!.clavus/.gitattributes
+!.clavus/keys/
+!.clavus/keys/*.pub
 
 # Volatile local state
 .clavus/events.jsonl
@@ -50,7 +53,7 @@ Track the lock map; ignore volatile local state and generated hook configs if yo
 .claude/settings.json
 ```
 
-Commit `.clavus/clenched.json` so the team shares the same protections. Keep licence state out of the repo (it lives under `~/.clavus/` on your machine).
+Commit `.clavus/clenched.json`, `.clavus/.gitattributes`, and `.clavus/keys/*.pub` so the team shares the same protections. Private keys stay in `~/.clavus/`, never in `.clavus/keys/`. Keep licence state out of the repo (it lives under `~/.clavus/` on your machine).
 
 ## Visual Inspector
 

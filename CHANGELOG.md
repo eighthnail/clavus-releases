@@ -2,6 +2,22 @@
 
 User-facing notes for public Clavus beta builds.
 
+## 0.1.13 - 2026-12-31
+
+### Added
+- **Safer hook runtime updates:** Clavus upgrades `$CLAVUS_HOME/bin` only when the running CLI or Padlock is newer. An older install cannot silently downgrade a newer cached runtime. After a human mutating command, a newer CLI prints `Synced Clavus hook runtime (<old> -> <new>).`
+- **`clavus doctor --fix`:** Humans can repair a stale hook runtime, refresh launchers, and rewrite stale `--project` paths. Agents cannot run `--fix`.
+- **Clearer doctor and conflict copy:** Doctor reports version split, stale hook project paths, Windows Git Bash, missing seal or Proof Check trust, and vanished swarm worktrees. Git merge markers in `.clavus/clenched.json` now say to resolve the conflict and re-seal. If the CLI is newer than the cached hook runtime, Doctor also notes that an older IDE extension (`< 0.1.13`) can overwrite `$CLAVUS_HOME/bin/clavus.mjs` on editor reload until the extension is updated to `0.1.13+`.
+- **Parent-folder notice:** If you open a parent folder that contains a protected repo one level down, Padlock asks you to open that repo directly.
+- **Quieter dual-hook and post-edit checks:** When Cursor and Claude Code hooks are both wired, Cursor no longer repeats the Claude pass. After-edit hooks ignore files outside the repo so editor bookkeeping files stay out of the event log.
+- **Stop hooks no longer loop on protected-code drift:** When a turn ends, Clavus records the integrity alert for you and lets the turn finish. The agent is not sent back to restore locked files. Clicking Stop ends the turn immediately. Cursor Stop hooks are capped at one loop. A Credit-Burn pause still blocks further edits until you reset the breaker; Stop does not start another agent turn.
+
+### Changed
+- **`clavus check`:** Lock integrity can still pass while a one-line warning notes that the CLI is newer than the cached hook runtime.
+
+### Fixed
+- **Hook runtime stamp:** A newer CLI or Padlock still rewrites `$CLAVUS_HOME/bin/clavus.version.json` when the cached `clavus.mjs` bytes already match, so Doctor no longer reports a version split after a same-bytes upgrade.
+
 ## 0.1.12 - 2026-12-31
 
 ### Added
