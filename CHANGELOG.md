@@ -2,6 +2,14 @@
 
 User-facing notes for public Clavus beta builds.
 
+## 0.1.12 - 2026-12-31
+
+### Added
+- **Windows Git line-ending immunity:** Ed25519 keys, lock manifests, and Proof Checks now stay valid when Git rewrites line endings (CRLF), adds a UTF-8 BOM, or changes drive-letter casing. Clavus also writes `.clavus/.gitattributes` so those files stay byte-exact.
+- **Clearer tamper diagnostics:** When a lock file signature fails, `CLAVUS_MANIFEST_TAMPERED` now names `manifestPath`, `keyPath`, and a plain reason. The same fields appear in `clavus check`, `clavus doctor`, and hook messages.
+- **Multi-Root Workspace isolation:** Opening a `.code-workspace` keeps each folder's locks separate across file hooks, the shell guard, MCP routing, the per-folder status bar, and the Visual Inspector folder switcher. Cross-root read-only copies are allowed. Writes into another folder and local script droppers stay blocked.
+- **Human Proof Check alias and agent contract:** Humans can attach a Proof Check with `clavus lock <file> --check "<cmd>"` or `clavus lock-file <file> --check "<cmd>"`. Agents can read `clavus guide --agent [--json]` or MCP `clavus://contract`. `--check` stays human-only.
+
 ## 0.1.11 - 2026-12-20
 
 ### Changed

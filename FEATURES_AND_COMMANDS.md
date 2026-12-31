@@ -11,13 +11,13 @@ Site: [clavus.dev/docs/features](https://clavus.dev/docs/features).
 | | **Lock Piece** | **Test + Lock Piece…** | **Lock File / Folder / Project** | **Test + Lock File / Folder…** |
 | :--- | :--- | :--- | :--- | :--- |
 | **What it protects** | One function or class (AST span) under the cursor | Same span, plus a coupled smoke/test file | Whole file, every eligible file in a folder, or the whole project | Same whole-file scope, plus one shared Proof Check |
-| **Inline `// clavus:` / `# clavus:` comment** | Yes — added above the piece | Yes — same weld comment | **No** — whole-file hash only | **No** — whole-file hash only |
+| **Inline `// clavus:` / `# clavus:` comment** | Yes - added above the piece | Yes - same weld comment | **No** - whole-file hash only | **No** - whole-file hash only |
 | **Writes `.clavus/clenched.json`** | Yes (`lock`, span) | Yes (`verified`, span + Proof Check path) | Yes (`lock`, `scope: file`) | Yes (`verified`, `scope: file` + Proof Check) |
 | **Agent cannot edit the piece** | Yes | Yes | Yes | Yes |
-| **Agent cannot edit / skip the check** | N/A (no check yet) | Yes — check is locked with the piece | N/A until you add a check | Yes |
+| **Agent cannot edit / skip the check** | N/A (no check yet) | Yes - check is locked with the piece | N/A until you add a check | Yes |
 | **Pick when** | Bedrock works; you want speed | Bedrock must keep passing a real assertion | Broad lock without touching every function | Folder/file must stay green under one shared test |
 
-**Rule of thumb:** protect the 10–20% that must not regress with **Proof Checks**; use **Lock** for everything else that already works; use **file/folder** locks when span-by-span would be busywork.
+**Rule of thumb:** protect the 10-20% that must not regress with **Proof Checks**; use **Lock** for everything else that already works; use **file/folder** locks when span-by-span would be busywork.
 
 ---
 
@@ -59,6 +59,8 @@ Right-click in the editor or Explorer → **Clavus**. Five submenus:
 
 CLI helpers: `clavus check-proof <file>` prints a plain summary of a Proof Check (names, assertion count, and any weak-check notes). `clavus probe-strength <lockId>` is a human-only command that measures whether the Proof Check notices small changes, using an isolated Git copy and leaving your working files untouched.
 
+In your own terminal, `clavus lock <file> --check "<cmd>"` and `clavus lock-file <file> --check "<cmd>"` attach that Proof Check command. `--check` is an alias for `--cmd`. Agents cannot pass `--check` or `--cmd`.
+
 ### Remove Protection
 
 | Command | What it does | When to use it | What changes on disk |
@@ -81,7 +83,9 @@ CLI helpers: `clavus check-proof <file>` prints a plain summary of a Proof Check
 
 ### Status Bar Command Hub
 
-Click the Clavus status bar item (`Clavus`, `N protected`, alert, or Circuit Breaker) to open the **Command Hub** — a short picker for the same actions (including **Unlock Suspect to Fix** when the breaker is active).
+Click the Clavus status bar item (`Clavus`, `N protected`, alert, or Circuit Breaker) to open the **Command Hub** - a short picker for the same actions (including **Unlock Suspect to Fix** when the breaker is active).
+
+When more than one folder is open (a `.code-workspace`), the status bar shows each folder separately, for example `Clavus: 1 (layer1-lab) | 0 (layer2-lab)`. Open a file to focus Clavus on that folder. **Open Visual Inspector** asks you to choose a folder first, then opens that folder's map.
 
 Also available from the Command Palette: **Clavus: Open Command Hub**, **Focus Protected Features**, **Activate Licence**, **Licence Status**, **Jump to Protected Piece**.
 
@@ -90,7 +94,7 @@ Also available from the Command Palette: **Clavus: Open Command Hub**, **Focus P
 | Badge | Meaning |
 | :--- | :--- |
 | **●** | Whole file protected (or folder fully covered) |
-| **◐** | Partial — one or more span locks (or folder partially covered) |
+| **◐** | Partial - one or more span locks (or folder partially covered) |
 | **○** | One or more pieces unlocked to edit |
 | **!** | Protection alert (drift) or circuit breaker on that path |
 
@@ -106,7 +110,17 @@ Also available from the Command Palette: **Clavus: Open Command Hub**, **Focus P
 
 ## Agent & terminal reference
 
-AI agents talk to Clavus through **MCP tools** and the editor’s PreToolUse hooks. Humans use the Padlock UI (or their own terminal).
+AI agents talk to Clavus through **MCP tools** and the editor's PreToolUse hooks. Humans use the Padlock UI (or their own terminal).
+
+### Multi-root workspaces
+
+Each open folder keeps its own `.clavus/` lock map. File hooks follow the folder that owns the file. MCP tools take an optional `project` path, or infer the owning folder from the file being edited.
+
+The shell guard allows a read-only copy of a locked file into another open folder. It blocks writes into a locked path in another folder, and it blocks local script droppers that would rewrite protected files.
+
+### Agent contract
+
+`clavus guide --agent` prints a short read-only contract: allowed commands, lock counts, and how to send an Unlock Proposal. Add `--json` for a machine-readable copy. MCP exposes the same contract at `clavus://contract`. Agents may run `guide`. They still cannot attach Proof Check commands.
 
 ### What AI agents **can** do
 
@@ -114,8 +128,8 @@ AI agents talk to Clavus through **MCP tools** and the editor’s PreToolUse hoo
 | :--- | :--- |
 | **Tighten protections** | Add span / file / folder locks; upgrade a Lock with a Proof Check; re-lock after **you** unlocked |
 | **Link features** | Record connections between protected pieces |
-| **Read-only diagnosis** | Integrity check; Glass-Vault failure diagnosis; priority-lock suggestions; advisory edit check |
-| **Read locked code** | Inspect, search, and run tests — agents are not blind to locked pieces |
+| **Read-only diagnosis** | Integrity check; Glass-Vault failure diagnosis; priority-lock suggestions; advisory edit check; `clavus guide --agent` / MCP `clavus://contract` |
+| **Read locked code** | Inspect, search, and run tests - agents are not blind to locked pieces |
 
 ### What AI agents are **hard-blocked** from doing
 
@@ -123,6 +137,7 @@ AI agents talk to Clavus through **MCP tools** and the editor’s PreToolUse hoo
 | :--- | :--- |
 | Unlock or remove any lock | Only the human opens the ratchet |
 | Edit / remove / weaken Proof Checks | Checks stay coupled to the lock |
+| Attach Proof Check commands (`--check` / `--cmd`) | Only the human names the command that must keep passing |
 | Unlink connected features | Loosening connections is human-only |
 | Reset the Credit-Burn Circuit Breaker | You clear it after fixing the cause |
 | Edit `.clavus/` or editor hook configs | Control plane is immutable for agents |
