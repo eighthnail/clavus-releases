@@ -2,6 +2,16 @@
 
 User-facing notes for public Clavus beta builds.
 
+## 0.1.14 - 2026-12-31
+
+### Fixed
+- **Hook runtime stamp:** Clavus writes `$CLAVUS_HOME/bin/clavus.version.json` only when the cached `clavus.mjs` bytes match the running CLI. If the copy is skipped or blocked, Doctor keeps reporting the mismatch instead of hiding it behind a matching stamp.
+- **Doctor hook binary check:** `clavus doctor` fails when the hook launcher `--version` is behind the running CLI, even if the version stamp already matches. Run `clavus doctor --fix` to repair `$CLAVUS_HOME/bin/clavus.mjs`.
+- **Same-version runtime repair:** `clavus doctor --fix` replaces a drifted `clavus.mjs` when the stamp already matches this CLI, and still refuses to downgrade a newer cached runtime.
+
+### Added
+- **Upgrade check:** `npm run verify:npm` now seeds a stale hook binary under a matching stamp, confirms Doctor fails, then confirms `doctor --fix` restores the current CLI.
+
 ## 0.1.13 - 2026-12-31
 
 ### Added
