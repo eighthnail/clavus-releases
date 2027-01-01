@@ -2,41 +2,65 @@
 
 Get Clavus protecting real code in about a minute.
 
-Works today with Cursor, Claude Code, and VS Code · TypeScript, JavaScript, and Python.
+Works today with Cursor, Claude Code, VS Code, GitHub Copilot, and standalone terminals · TypeScript, JavaScript, and Python.
 
 ## Prerequisites
 
-- **Cursor** or **VS Code** (recent enough for modern extensions)
+- **Cursor** or **VS Code** (recent enough for modern extensions) — or any terminal with the standalone npm CLI
 - **Node.js 22+** on your `PATH` (`node -v` should print `v22` or newer)
 - A project in **TypeScript**, **JavaScript**, or **Python**
 - **Git** recommended (so you can revert formatter drift or mistaken edits cleanly)
 
 ## 60-second setup
 
-1. Install the verified `.vsix` (**Extensions → … → Install from VSIX…**).
+1. Open Extensions in **VS Code** (or **Cursor** via Open VSX) and install **`eighthnail.clavus`** (**Clavus - Deterministic AI Guardrails**, v0.1.14).
 2. Open your project folder.
-3. Run **Clavus ▸ Shield & Connections ▸ Turn On / Repair Clavus Shield**.
+3. Run **Clavus ▸ Shield & Connections ▸ Turn On / Repair Clavus Shield** (runs a Node 22+ preflight and installs cross-platform `clavus-hook` launchers).
 4. When prompted, click **Reload Window Now**.
-5. Run **Clavus ▸ Lock ▸ Suggest Priority Locks** and protect the bedrock that already works.
+5. Run **Clavus ▸ Lock ▸ Suggest Priority Locks** (or `clavus lock --preset specs` for formal specs, linter configs, and CI workflows) and protect the bedrock that already works.
 
-Shield setup writes `.clavus/clenched.json` (if missing) and installs Cursor / Claude Code hooks so agents honour your locks.
+Shield setup writes `.clavus/clenched.json` (if missing) and installs Cursor / Claude Code / GitHub Copilot hooks so agents honour your locks.
+
+### Standalone Terminal CLI (`@eighthnail/clavus`)
+
+No IDE required — install the zero-dependency standalone CLI for Claude Code CLI, Ghostty, Rex, tmux, Neovim, or remote SSH:
+
+```bash
+npm install -g @eighthnail/clavus
+clavus --version
+clavus init --all
+clavus doctor
+clavus lock --preset specs --dry-run
+clavus lock --preset specs
+clavus view
+```
+
+### Offline / Air-Gapped Install
+
+For offline machines or pinned enterprise environments, download `clavus-0.1.14.vsix` (or `eighthnail-clavus-0.1.14.tgz`) and `SHA256SUMS.txt` from `eighthnail/clavus-releases`, verify the SHA-256 digest, and install locally:
+
+```powershell
+Get-FileHash .\clavus-0.1.14.vsix -Algorithm SHA256
+code --install-extension .\clavus-0.1.14.vsix
+```
 
 ## First Unlock → Edit → Re-lock loop
 
 1. Put the cursor on a protected piece (green gutter rail).
 2. **Clavus ▸ Unlock & Re-lock ▸ Unlock Piece to Edit**.
 3. Make your change (or let the agent edit while unlocked).
-4. **Clavus ▸ Unlock & Re-lock ▸ Re-lock Piece**.
-5. If the piece has a Proof Check, Clavus runs it before re-locking — fix failures, then re-lock again.
+4. **Clavus ▸ Unlock & Re-lock ▸ Re-lock Piece** (or **Re-lock All**, **Lock**, or **Seal @clavus tag**).
+5. **Auto-Save Before Sealing (v0.1.7+):** Clavus automatically saves matching dirty editor documents (including coupled test files) via VS Code's native save before hashing and sealing — preserving editor undo history, aborting cleanly if any save fails (never sealing stale disk bytes), and flushing the gutter cache immediately so rails turn solid green with zero false red drift flash.
+6. If the piece has a Proof Check, Clavus runs it before re-locking — fix failures, then re-lock again.
 
 That loop is intentional: locked code stays locked until **you** open it.
 
 ## Recommended `.gitignore`
 
-Track the lock map, line-ending attributes, and public verification key; ignore volatile local state and generated hook configs if your team regenerates them from Shield:
+Track the lock map; ignore volatile local state and generated hook configs if your team regenerates them from Shield:
 
 ```gitignore
-# Clavus - track the lock map, line-ending attributes, and public verification key
+# Clavus - track the lock map
 !.clavus/
 .clavus/*
 !.clavus/clenched.json
@@ -53,7 +77,7 @@ Track the lock map, line-ending attributes, and public verification key; ignore 
 .claude/settings.json
 ```
 
-Commit `.clavus/clenched.json`, `.clavus/.gitattributes`, and `.clavus/keys/*.pub` so the team shares the same protections. Private keys stay in `~/.clavus/`, never in `.clavus/keys/`. Keep licence state out of the repo (it lives under `~/.clavus/` on your machine).
+Commit `.clavus/clenched.json`, `.clavus/.gitattributes`, and the project public keys under `.clavus/keys/` so the team shares the same protections. Private keys stay in `~/.clavus/` on your machine. Keep licence state out of the repo (it also lives under `~/.clavus/`).
 
 ## Visual Inspector
 

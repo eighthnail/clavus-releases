@@ -30,7 +30,7 @@ Clavus is designed to enforce locks and show the Visual Inspector **locally**. E
 
 ## 5. Zero-Hostage commitment
 
-Existing protections you create are intended to remain enforceable after a Reverse Trial ends, subject to the product’s published sandbox limits on **new** locks. EighthNail will not design the beta to wipe or disable your existing seals solely to coerce payment. This clause does not expand warranties beyond Section 7.
+Existing protections you create are intended to remain enforceable on the free Hobbyist tier or if a timed offline `CLV1` licence is not renewed, subject to the product’s published Hobbyist limits on **new** locks. EighthNail will not design the software to wipe or disable your existing seals solely to coerce payment. This clause does not expand warranties beyond Section 7.
 
 ## 6. Acceptable use
 

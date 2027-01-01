@@ -41,4 +41,4 @@ If an agent repeatedly fails against the same protected target, Clavus latches a
 
 Locks live in your project (`.clavus/clenched.json`). Licence state lives on your machine (`~/.clavus/`). The Visual Inspector binds to **localhost only**. Enforcement does not require a cloud round-trip.
 
-**Zero-Hostage Promise:** Hobbyist (free forever) and expired timed keys never disable existing protections. The free cap only limits **new** locks. Clavus never auto-clears your seals to force a purchase.
+**Zero-Hostage Promise:** Unkeyed installs start in the free **Hobbyist** tier (up to 3 active locks, no account required), and timed offline `CLV1` keys unlock **Pro** or **Pro+ (Swarm)** locally. Existing locks, pre-edit enforcement, integrity checks, unlocking, and removal never break or expire if you stay on Hobbyist or choose not to renew.

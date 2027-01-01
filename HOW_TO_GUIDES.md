@@ -19,6 +19,8 @@ Site: [clavus.dev/docs/guides](https://clavus.dev/docs/guides).
    - edit / let the agent edit,
    - **Re-lock All Unlocked Pieces** (or re-lock piece by piece).
 
+**Auto-Save Before Sealing (v0.1.7+):** Running **Re-lock Piece**, **Re-lock All**, **Lock**, or **Seal @clavus tag** automatically saves matching dirty editor documents (including coupled test files) via VS Code's native save before hashing and sealing. Editor undo history is preserved, sealing aborts cleanly if a save fails (never sealing stale disk bytes), and the gutter cache flushes immediately so rails turn solid green with zero false red drift flash.
+
 You stay in control of the ratchet line. Agents cannot open it for you.
 
 ---
@@ -131,4 +133,4 @@ Requires **Node.js 22+** on `PATH` for both harnesses.
 | **Credit-Burn Gauge** | How close repeated failures are to pausing the agent |
 | **Live Shield Log** | Recent allow/block events; **Likely Root Cause** when diagnosis has a top suspect |
 
-Licence / Live pills in the header show trial, sandbox, or Maker status. Live telemetry may be gated in free sandbox; **existing locks always remain visible and enforceable**.
+Licence / Live pills in the header show Hobbyist, Pro, or Pro+ status. Live telemetry is gated to Pro/Pro+; **existing locks always remain visible and enforceable**.

@@ -26,7 +26,7 @@ Clavus enforcement and the Visual Inspector are **local-first**. Your project so
 
 Hooks and the bundled CLI run as Node processes. Node 22+ is the supported runtime on your `PATH` (`CLAVUS_NODE_MISSING` if it is absent).
 
-### 6. Which languages are supported in v0.1.0?
+### 6. Which languages are supported?
 
 **TypeScript**, **JavaScript**, and **Python** (AST-aware piece locks). Other file types are not span-locked in this beta; prefer whole-file locks only where the product allows, or wait for later language packs.
 
@@ -42,9 +42,9 @@ Multi-step Padlock prompts are **safe-cancel**: cancelling aborts the incomplete
 
 **Yes.** That file is the shared lock map. Ignore volatile files like `.clavus/events.jsonl` and `.clavus/runtime_state.json`. See the snippet in [QUICKSTART.md](QUICKSTART.md).
 
-### 10. What happens on Hobbyist, or when a timed key expires? (Zero-Hostage Promise)
+### 10. How do tiers and offline licensing work? (Zero-Hostage Promise)
 
-Existing protections **stay fully active**. Hobbyist (free forever) keeps up to **3** protected pieces; new locks beyond that need a Pro or Pro+ (Swarm) key. If a timed key expires, Clavus returns to Hobbyist. Nothing is wiped, disabled, or held hostage. Activate with `clavus licence activate <key>` or [clavus.dev](https://clavus.dev).
+Unkeyed installs start in the free **Hobbyist** tier (up to **3** active locks, no account or credit card required). Timed offline Ed25519 `CLV1` keys unlock **Pro** or **Pro+ (Swarm)** locally with perpetual fallback. Existing locks, pre-edit enforcement, integrity checks, unlocking, and removal **never break or expire** if you do not renew. Nothing is wiped, disabled, or held hostage.
 
 ### 11. How do I cleanly uninstall Clavus or remove all locks?
 

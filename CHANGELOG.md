@@ -2,6 +2,8 @@
 
 User-facing notes for public Clavus beta builds.
 
+Current release: [v0.1.14](https://github.com/eighthnail/clavus-releases/releases/tag/v0.1.14)
+
 ## 0.1.14 - 2026-12-31
 
 ### Fixed
@@ -15,18 +17,18 @@ User-facing notes for public Clavus beta builds.
 ## 0.1.13 - 2026-12-31
 
 ### Added
-- **Safer hook runtime updates:** Clavus upgrades `$CLAVUS_HOME/bin` only when the running CLI or Padlock is newer. An older install cannot silently downgrade a newer cached runtime. After a human mutating command, a newer CLI prints `Synced Clavus hook runtime (<old> -> <new>).`
-- **`clavus doctor --fix`:** Humans can repair a stale hook runtime, refresh launchers, and rewrite stale `--project` paths. Agents cannot run `--fix`.
-- **Clearer doctor and conflict copy:** Doctor reports version split, stale hook project paths, Windows Git Bash, missing seal or Proof Check trust, and vanished swarm worktrees. Git merge markers in `.clavus/clenched.json` now say to resolve the conflict and re-seal. If the CLI is newer than the cached hook runtime, Doctor also notes that an older IDE extension (`< 0.1.13`) can overwrite `$CLAVUS_HOME/bin/clavus.mjs` on editor reload until the extension is updated to `0.1.13+`.
-- **Parent-folder notice:** If you open a parent folder that contains a protected repo one level down, Padlock asks you to open that repo directly.
-- **Quieter dual-hook and post-edit checks:** When Cursor and Claude Code hooks are both wired, Cursor no longer repeats the Claude pass. After-edit hooks ignore files outside the repo so editor bookkeeping files stay out of the event log.
-- **Stop hooks no longer loop on protected-code drift:** When a turn ends, Clavus records the integrity alert for you and lets the turn finish. The agent is not sent back to restore locked files. Clicking Stop ends the turn immediately. Cursor Stop hooks are capped at one loop. A Credit-Burn pause still blocks further edits until you reset the breaker; Stop does not start another agent turn.
+- **Human-only Doctor repair:** `clavus doctor --fix` repairs hook launchers and runtime files from your own terminal. AI agents cannot run `--fix`.
+- **Machine-readable AI docs:** Public docs are published at [https://clavus.dev/llms.txt](https://clavus.dev/llms.txt) and [https://clavus.dev/llms-full.txt](https://clavus.dev/llms-full.txt) so external chats can read the current Maker docs without scraping HTML.
 
-### Changed
-- **`clavus check`:** Lock integrity can still pass while a one-line warning notes that the CLI is newer than the cached hook runtime.
-
-### Fixed
-- **Hook runtime stamp:** A newer CLI or Padlock still rewrites `$CLAVUS_HOME/bin/clavus.version.json` when the cached `clavus.mjs` bytes already match, so Doctor no longer reports a version split after a same-bytes upgrade.
+### Changed & Fixed
+- **Hook runtime auto-sync:** On startup, Clavus updates the bundled hook runtime only when the installed build is newer, so a stale copy cannot overwrite a newer one.
+- **Passive stop hooks:** `cursor-stop` and `claude-stop` audit integrity, record any alert in `.clavus/events.jsonl`, and always return `{}` / exit `0`. The turn ends cleanly. Drift, breaker latches, and aborted turns do not start a continuation loop.
+- **Cursor and Claude dual-hook deduplication:** When both harnesses fire on the same edit, Clavus records one decision instead of applying the same check twice.
+- **Out-of-repo post-verify silence:** After a turn, Clavus no longer reports files that sit outside the open project.
+- **Windows atomic writes:** Lock-file writes retry on `EPERM` and `EBUSY`, and paths with spaces are quoted so the write still lands.
+- **Git merge-conflict diagnostics:** If `.clavus/clenched.json` contains Git conflict markers, Clavus reports `git_merge_conflict` with recovery steps instead of a generic corrupt-manifest error.
+- **Parent-folder workspace notice:** When you open a parent folder that contains a protected repo one level down, VS Code and Cursor notice the nested `.clavus/` folder and ask you to open that repo directly.
+- **Expanded Doctor checks:** `clavus doctor` reports hook runtime version split, a `clavus-hook --version` launcher dry-run, stale `--project` hook paths, Windows Git Bash detection, missing seal or Proof Check trust, and vanished swarm worktrees.
 
 ## 0.1.12 - 2026-12-31
 
@@ -38,8 +40,7 @@ User-facing notes for public Clavus beta builds.
 
 ## 0.1.11 - 2026-12-20
 
-### Changed
-- **Community links:** Marketplace Q&A and the standalone `@eighthnail/clavus` npm CLI README now link to the permanent `https://clavus.dev/discord` redirect.
+- Pointed extension Marketplace Q&A metadata and standalone `@eighthnail/clavus` npm CLI README links to permanent `https://clavus.dev/discord` redirect.
 
 ## 0.1.10 - 2026-12-20
 
@@ -75,7 +76,7 @@ User-facing notes for public Clavus beta builds.
 - **Marketplace listing:** Clearer plan copy for Hobbyist, Pro, Pro+ (Swarm), Teams, and Enterprise. Pricing coming soon via clavus.dev, Discord, or Ko-fi.
 
 ### Changed
-- **Extension identity:** Marketplace package is `clavus` (`eighthnail.clavus`), display name **Clavus - AI Code Guard**. Download `clavus-*.vsix` for this and later builds.
+- **Extension identity:** Marketplace package is `clavus` (`eighthnail.clavus`), display name **Clavus — AI Code Guard**. Download `clavus-*.vsix` for this and later builds.
 
 ## v0.1.6 (Beta 6 · Pre-Release)
 
@@ -95,7 +96,7 @@ User-facing notes for public Clavus beta builds.
 - **Project map & context:** Human-only `clavus index` / `clavus search`, clearer Suggest Priority Locks, and locked-piece context assembly for agents (`clavus context`).
 - **Optional OS write protection:** Project OS policy can seal locked files on Windows and merge Claude deny-write rules, with honest Code Sealed / Shell-Kernel Enforced posture.
 - **Multi-agent coordination:** File leases across worktrees, conflict pause when agents collide, unified unlock inbox, and human `clavus swarm` controls.
-- **Visual Inspector upgrade:** Shared graph UI in the IDE webview and read-only localhost browser - shield tiers, swarm traffic view, unlock blast preview, and confirm-before-mutate actions.
+- **Visual Inspector upgrade:** Shared graph UI in the IDE webview and read-only localhost browser — shield tiers, swarm traffic view, unlock blast preview, and confirm-before-mutate actions.
 
 ## v0.1.4 (Beta 4 · Pre-Release)
 ### Added
@@ -124,7 +125,7 @@ fail-closed per-lock manifest validation (CLAVUS_CORRUPT_MANIFEST on any invalid
 
 - Unified Maker naming across Padlock, Visual Inspector, CLI, and public docs: **Lock** (code-only), **Test + Lock** (code + Proof Check), and **Remove Lock**.
 - On-disk lock modes are now `'lock' | 'verified'` (replacing the former code-only mode name).
-- CLI commands are `clavus remove-lock` / `clavus remove-lock-all` only - legacy aliases removed.
+- CLI commands are `clavus remove-lock` / `clavus remove-lock-all` only — legacy aliases removed.
 - Padlock command IDs renamed to `clavus.lockPiece`, `clavus.testAndLockPiece`, `clavus.removeLock`, `clavus.removeFileLocks`, `clavus.removeFolderLocks`, `clavus.removeAllLocks`, and matching Test + Lock file/folder ids.
 - Error code **`CLAVUS_PROOF_CHECK_LOCKED`** replaces the former Proof Check lock code.
 - Submenu **Clavus ▸ Lock** / **Remove Locks**; CodeLens / badges / confirmations match the same vocabulary.
@@ -147,8 +148,8 @@ First Soft-Launch Padlock beta for Cursor and VS Code.
 - **Glass-Vault diagnosis**, Unlock Proposals, **Inspect Alerts**, and **Unlock Suspect to Fix**.
 - **Credit-Burn Circuit Breaker** with Visual Inspector Likely Root Cause.
 - **Link / Unlink Connected Pieces** with Auto-Link for detected import connections.
-- **Visual Inspector** on localhost - Protected Pieces, Connected Features, Live Shield Log.
-- **One-Way Agent Ratchet** - agents may tighten only; humans unlock.
+- **Visual Inspector** on localhost — Protected Pieces, Connected Features, Live Shield Log.
+- **One-Way Agent Ratchet** — agents may tighten only; humans unlock.
 - **14-day Reverse Trial** → free 3-lock sandbox with **Zero-Hostage** behaviour (existing locks stay active).
 - Canonical **`CLAVUS_*`** error codes with Maker-plain messages.
 - Dual harness Shield install for **Cursor** and **Claude Code**.
@@ -156,5 +157,5 @@ First Soft-Launch Padlock beta for Cursor and VS Code.
 ### Known beta limits
 
 - Languages beyond TS / JS / Python are not span-locked in this build.
-- Format-on-save inside locks surfaces as formatting drift by design - unlock or revert.
+- Format-on-save inside locks surfaces as formatting drift by design — unlock or revert.
 - Use Git; this is a pre-release beta ([EULA.md](EULA.md)).

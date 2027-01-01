@@ -16,19 +16,19 @@ This repository is the public beta pack for [clavus.dev](https://clavus.dev): do
 
 ## Download & verify
 
-1. Open the **Releases** tab on this repository.
+1. Open the **[v0.1.14 release](https://github.com/eighthnail/clavus-releases/releases/tag/v0.1.14)** (or the **Releases** tab on this repository).
 2. Download the latest `clavus-*.vsix` for your beta tag.
 3. Download `SHA256SUMS.txt` from the same release.
 4. Verify the archive before install:
 
 ```bash
 # Windows (PowerShell)
-Get-FileHash .\clavus-0.1.7.vsix -Algorithm SHA256
+Get-FileHash .\clavus-0.1.14.vsix -Algorithm SHA256
 # Compare the hash to the matching line in SHA256SUMS.txt
 
 # macOS / Linux
-shasum -a 256 clavus-0.1.7.vsix
-# or: sha256sum clavus-0.1.7.vsix
+shasum -a 256 clavus-0.1.14.vsix
+# or: sha256sum clavus-0.1.14.vsix
 ```
 
 5. In Cursor or VS Code: **Extensions → … → Install from VSIX…** and choose the verified file.
