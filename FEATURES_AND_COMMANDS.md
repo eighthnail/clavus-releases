@@ -11,13 +11,13 @@ Site: [clavus.dev/docs/features](https://clavus.dev/docs/features).
 | | **Lock Piece** | **Test + Lock Piece…** | **Lock File / Folder / Project** | **Test + Lock File / Folder…** |
 | :--- | :--- | :--- | :--- | :--- |
 | **What it protects** | One function or class (AST span) under the cursor | Same span, plus a coupled smoke/test file | Whole file, every eligible file in a folder, or the whole project | Same whole-file scope, plus one shared Proof Check |
-| **Inline `// clavus:` / `# clavus:` comment** | Yes — added above the piece | Yes — same weld comment | **No** — whole-file hash only | **No** — whole-file hash only |
+| **Inline `// clavus:` / `# clavus:` comment** | Yes. Added above the piece | Yes. Same weld comment | **No**. Whole-file hash only | **No**. Whole-file hash only |
 | **Writes `.clavus/clenched.json`** | Yes (`lock`, span) | Yes (`verified`, span + Proof Check path) | Yes (`lock`, `scope: file`) | Yes (`verified`, `scope: file` + Proof Check) |
 | **Agent cannot edit the piece** | Yes | Yes | Yes | Yes |
-| **Agent cannot edit / skip the check** | N/A (no check yet) | Yes — check is locked with the piece | N/A until you add a check | Yes |
+| **Agent cannot edit / skip the check** | N/A (no check yet) | Yes. Check is locked with the piece | N/A until you add a check | Yes |
 | **Pick when** | Bedrock works; you want speed | Bedrock must keep passing a real assertion | Broad lock without touching every function | Folder/file must stay green under one shared test |
 
-**Rule of thumb:** protect the 10–20% that must not regress with **Proof Checks**; use **Lock** for everything else that already works; use **file/folder** locks when span-by-span would be busywork.
+**Rule of thumb:** protect the 10-20% that must not regress with **Proof Checks**; use **Lock** for everything else that already works; use **file/folder** locks when span-by-span would be busywork.
 
 ---
 
@@ -80,7 +80,7 @@ In your own terminal, `clavus lock <file> --check "<cmd>"` and `clavus lock-file
 | Command | What it does | When to use it | What changes on disk |
 | :--- | :--- | :--- | :--- |
 | **Remove Lock** | Removes protection for one piece | Piece should no longer be locked | Removes lock entry; weld comment should be cleaned up if present |
-| **Remove Folder Locks…** | Removes locks under a path | Retiring a module’s protections | Deletes matching lock entries |
+| **Remove Folder Locks…** | Removes locks under a path | Retiring a module's protections | Deletes matching lock entries |
 | **Remove All Locks** | Removes every lock in the project | Clean uninstall of protections (with confirmation) | Clears lock map entries |
 
 ### Shield & Connections
@@ -97,7 +97,7 @@ In your own terminal, `clavus lock <file> --check "<cmd>"` and `clavus lock-file
 
 ### Status Bar Command Hub
 
-Click the Clavus status bar item (`Clavus`, `N protected`, alert, or Circuit Breaker) to open the **Command Hub** — a short picker for the same actions (including **Unlock Suspect to Fix** when the breaker is active).
+Click the Clavus status bar item (`Clavus`, `N protected`, alert, or Circuit Breaker) to open the **Command Hub**, a short picker for the same actions (including **Unlock Suspect to Fix** when the breaker is active).
 
 When more than one folder is open (a `.code-workspace`), the status bar shows each folder separately, for example `Clavus: 1 (layer1-lab) | 0 (layer2-lab)`. Open a file to focus Clavus on that folder. **Open Visual Inspector** asks you to choose a folder first, then opens that folder's map.
 
@@ -108,7 +108,7 @@ Also available from the Command Palette: **Clavus: Open Command Hub**, **Focus P
 | Badge | Meaning |
 | :--- | :--- |
 | **●** | Whole file protected (or folder fully covered) |
-| **◐** | Partial — one or more span locks (or folder partially covered) |
+| **◐** | Partial. One or more span locks (or folder partially covered) |
 | **○** | One or more pieces unlocked to edit |
 | **!** | Protection alert (drift) or circuit breaker on that path |
 
@@ -124,7 +124,7 @@ Also available from the Command Palette: **Clavus: Open Command Hub**, **Focus P
 
 ## Agent & terminal reference
 
-AI agents talk to Clavus through **MCP tools** and the editor’s PreToolUse hooks. Humans use the Padlock UI (or their own terminal).
+AI agents talk to Clavus through **MCP tools** and the editor's PreToolUse hooks. Humans use the Padlock UI (or their own terminal).
 
 ### Multi-root workspaces
 
@@ -143,7 +143,7 @@ The shell guard allows a read-only copy of a locked file into another open folde
 | **Tighten protections** | Add span / file / folder locks; upgrade a Lock with a Proof Check; re-lock after **you** unlocked |
 | **Link features** | Record connections between protected pieces |
 | **Read-only diagnosis** | Integrity check; Glass-Vault failure diagnosis; priority-lock suggestions; advisory edit check; `clavus guide --agent` / MCP `clavus://contract` |
-| **Read locked code** | Inspect, search, and run tests — agents are not blind to locked pieces |
+| **Read locked code** | Inspect, search, and run tests. Agents are not blind to locked pieces |
 
 ### What AI agents are **hard-blocked** from doing
 

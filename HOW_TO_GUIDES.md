@@ -8,12 +8,12 @@ Site: [clavus.dev/docs/guides](https://clavus.dev/docs/guides).
 
 ## Guide 1: The Startup Sprint Ratchet
 
-**Goal:** Ship fast without letting the agent rewrite the 10–20% that already works.
+**Goal:** Ship fast without letting the agent rewrite the 10-20% that already works.
 
 1. Turn on the Shield ([QUICKSTART.md](QUICKSTART.md)).
 2. Run **Suggest Priority Locks** and lock only critical bedrock (auth, money paths, parsers, core domain).
 3. Prefer **Lock Piece** for speed; add **Proof Checks** on the pieces that must never regress.
-4. Leave the rest of the tree unlocked — vibe freely there.
+4. Leave the rest of the tree unlocked. Vibe freely there.
 5. When you need a cross-cutting change that touches locked files:
    - **Unlock File / Folder…** for that area (or unlock specific pieces),
    - edit / let the agent edit,
@@ -37,7 +37,7 @@ You stay in control of the ratchet line. Agents cannot open it for you.
 **Share one test across a folder**
 
 1. Right-click the folder → **Clavus ▸ Lock ▸ Test + Lock Folder…**.
-2. Pick one smoke test that covers the folder’s contract.
+2. Pick one smoke test that covers the folder's contract.
 3. Eligible files lock as whole-file locks sharing that check metadata.
 
 **Generate a smoke check with Auto-Check**
@@ -45,7 +45,7 @@ You stay in control of the ratchet line. Agents cannot open it for you.
 1. Lock a piece that still has no check.
 2. **Proof Checks ▸ Add Proof Check (Auto-Check)**.
 3. Clavus generates or wires a minimal smoke check and upgrades the lock.
-4. Keep the generated assertion honest — Auto-Check is a starter, not a full suite.
+4. Keep the generated assertion honest. Auto-Check is a starter, not a full suite.
 
 ---
 
@@ -60,7 +60,7 @@ You stay in control of the ratchet line. Agents cannot open it for you.
 **Reading an Unlock Proposal**
 
 - Location of the locked piece
-- Recorded “why” (if you wrote one)
+- Recorded "why" (if you wrote one)
 - Attached Proof Check path
 - The three proposal parts above
 
@@ -68,7 +68,7 @@ You stay in control of the ratchet line. Agents cannot open it for you.
 
 1. **Shield & Connections ▸ Inspect Alerts** (or click the red status / `!` badge).
 2. Review the Likely Root Cause in the Visual Inspector if the Credit-Burn breaker fired.
-3. **Unlock Suspect to Fix** (Command Hub / alerts) — or unlock the piece yourself.
+3. **Unlock Suspect to Fix** (Command Hub / alerts), or unlock the piece yourself.
 4. Let the agent (or you) apply the minimal fix → **Re-lock** → confirm the Proof Check passes.
 5. If the breaker was latched, **Reset Circuit Breaker** only after the cause is fixed.
 
@@ -78,14 +78,14 @@ You stay in control of the ratchet line. Agents cannot open it for you.
 
 **Why `CLAVUS_FORMATTING_DRIFT` fires**
 
-Clavus seals the exact bytes of a locked piece. Format-on-save that rewrites spacing, quotes, or imports inside a lock looks like an unauthorised edit — fail closed.
+Clavus seals the exact bytes of a locked piece. Format-on-save that rewrites spacing, quotes, or imports inside a lock looks like an unauthorised edit. Clavus fails closed.
 
 **Two clean fixes (2 clicks)**
 
-1. **Revert** the formatter’s change with Git (or Undo), leave the lock intact.  
+1. **Revert** the formatter's change with Git (or Undo), leave the lock intact.  
 2. Or **Unlock Piece to Edit** → let the formatter run → **Re-lock Piece** to accept the new formatting as the sealed baseline.
 
-Avoid “disable Clavus” as the fix. Prefer unlock → format → re-lock for intentional style changes on protected code.
+Avoid "disable Clavus" as the fix. Prefer unlock → format → re-lock for intentional style changes on protected code.
 
 ---
 
@@ -107,7 +107,7 @@ Avoid “disable Clavus” as the fix. Prefer unlock → format → re-lock for 
 **Verify setup**
 
 1. Lock a tiny function.
-2. Ask the agent to edit it **without** unlocking — it should be blocked (`CLAVUS_LOCKED_SPAN`).
+2. Ask the agent to edit it **without** unlocking. It should be blocked (`CLAVUS_LOCKED_SPAN`).
 3. Unlock → ask again → edit should proceed → Re-lock.
 4. Open **Visual Inspector** and confirm the piece appears under Protected Pieces.
 

@@ -6,7 +6,7 @@ Site: [clavus.dev/faq](https://clavus.dev/faq).
 
 ---
 
-### 1. What if a locked function actually *is* the bug — is my AI blind to it?
+### 1. What if a locked function actually *is* the bug? Is my AI blind to it?
 
 No. Agents can still **read** the locked code, search it, and run tests. They must not invent caller workarounds. They should send you an **Unlock Proposal**; you unlock intentionally, they fix, then you re-lock. See [Guide 3](HOW_TO_GUIDES.md#guide-3-glass-vault-debugging).
 
@@ -16,11 +16,11 @@ No. Agents are on a **one-way ratchet**: they may add or tighten locks, not unlo
 
 ### 3. Won't this slow down fast startup sprints or vibe-coding?
 
-Only if you lock everything. Lock the **10–20% bedrock**; leave the rest free. Use **Unlock File / Folder** + **Re-lock All** for intentional refactors. See [Guide 1](HOW_TO_GUIDES.md#guide-1-the-startup-sprint-ratchet).
+Only if you lock everything. Lock the **10-20% bedrock**; leave the rest free. Use **Unlock File / Folder** + **Re-lock All** for intentional refactors. See [Guide 1](HOW_TO_GUIDES.md#guide-1-the-startup-sprint-ratchet).
 
 ### 4. Does Clavus send my code to the cloud or burn extra agent tokens?
 
-Clavus enforcement and the Visual Inspector are **local-first**. Your project source is not uploaded by Clavus for locking or diagnosis. Licence activation talks to the licence portal with a key — not your repository. Clavus does not run its own coding agent; the Credit-Burn breaker exists to **stop** agents burning tokens on stuck loops.
+Clavus enforcement and the Visual Inspector are **local-first**. Your project source is not uploaded by Clavus for locking or diagnosis. Licence activation talks to the licence portal with a key, not your repository. Clavus does not run its own coding agent; the Credit-Burn breaker exists to **stop** agents burning tokens on stuck loops.
 
 ### 5. Why does Clavus require Node.js 22+?
 
@@ -36,7 +36,7 @@ Format-on-save rewrote sealed bytes inside a lock → **`CLAVUS_FORMATTING_DRIFT
 
 ### 8. What happens if I click away or cancel mid-prompt?
 
-Multi-step Padlock prompts are **safe-cancel**: cancelling aborts the incomplete action. You will not get a half-applied “verified” lock from a cancelled Proof Check picker. Re-run the command if you still want the change.
+Multi-step Padlock prompts are **safe-cancel**: cancelling aborts the incomplete action. You will not get a half-applied "verified" lock from a cancelled Proof Check picker. Re-run the command if you still want the change.
 
 ### 9. Should I commit `.clavus/clenched.json` to Git?
 
@@ -52,8 +52,8 @@ Unkeyed installs start in the free **Hobbyist** tier (up to **3** active locks, 
 2. Optionally delete `.clavus/` after removing locks if you no longer need the project state.  
 3. Remove or repair hook entries if you installed Shield (or re-run init elsewhere).  
 4. Uninstall the extension from Cursor / VS Code.  
-Licence files under `~/.clavus/` are separate — deactivate or delete only if you intend to.
+Licence files under `~/.clavus/` are separate. Deactivate or delete only if you intend to.
 
 ### 12. How do I report a bug or claim a Founding Maker beta key?
 
-Email [ops@eighthnail.com](mailto:ops@eighthnail.com) or open a GitHub Issue with the beta feedback template. Include OS, editor/agent, first-minute experience, formatter false positives, and an honest gut check — that is enough to request a Founding Maker key.
+Email [ops@eighthnail.com](mailto:ops@eighthnail.com) or open a GitHub Issue with the beta feedback template. Include OS, editor/agent, first-minute experience, formatter false positives, and an honest gut check. That is enough to request a Founding Maker key.

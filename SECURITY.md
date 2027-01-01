@@ -6,7 +6,7 @@ Local-first guarantees for Clavus beta builds.
 
 - Locking, hook enforcement, integrity checks, and Glass-Vault diagnosis run **on your machine**.
 - Clavus does **not** upload your repository source for those features.
-- Licence activation contacts the licence portal with your key and machine label — not your project tree.
+- Licence activation contacts the licence portal with your key and machine label, not your project tree.
 - Event logs (`.clavus/events.jsonl`) and runtime state stay local; keep them out of Git if you prefer.
 
 ## Visual Inspector binding

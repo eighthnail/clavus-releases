@@ -6,7 +6,7 @@ Works today with Cursor, Claude Code, VS Code, GitHub Copilot, and standalone te
 
 ## Prerequisites
 
-- **Cursor** or **VS Code** (recent enough for modern extensions) — or any terminal with the standalone npm CLI
+- **Cursor** or **VS Code** (recent enough for modern extensions), or any terminal with the standalone npm CLI
 - **Node.js 22+** on your `PATH` (`node -v` should print `v22` or newer)
 - A project in **TypeScript**, **JavaScript**, or **Python**
 - **Git** recommended (so you can revert formatter drift or mistaken edits cleanly)
@@ -23,7 +23,7 @@ Shield setup writes `.clavus/clenched.json` (if missing) and installs Cursor / C
 
 ### Standalone Terminal CLI (`@eighthnail/clavus`)
 
-No IDE required — install the zero-dependency standalone CLI for Claude Code CLI, Ghostty, Rex, tmux, Neovim, or remote SSH:
+No IDE required. Install the zero-dependency standalone CLI for Claude Code CLI, Ghostty, Rex, tmux, Neovim, or remote SSH:
 
 ```bash
 npm install -g @eighthnail/clavus
@@ -50,8 +50,8 @@ code --install-extension .\clavus-0.1.14.vsix
 2. **Clavus ▸ Unlock & Re-lock ▸ Unlock Piece to Edit**.
 3. Make your change (or let the agent edit while unlocked).
 4. **Clavus ▸ Unlock & Re-lock ▸ Re-lock Piece** (or **Re-lock All**, **Lock**, or **Seal @clavus tag**).
-5. **Auto-Save Before Sealing (v0.1.7+):** Clavus automatically saves matching dirty editor documents (including coupled test files) via VS Code's native save before hashing and sealing — preserving editor undo history, aborting cleanly if any save fails (never sealing stale disk bytes), and flushing the gutter cache immediately so rails turn solid green with zero false red drift flash.
-6. If the piece has a Proof Check, Clavus runs it before re-locking — fix failures, then re-lock again.
+5. **Auto-Save Before Sealing (v0.1.7+):** Clavus automatically saves matching dirty editor documents (including coupled test files) via VS Code's native save before hashing and sealing, preserving editor undo history, aborting cleanly if any save fails (never sealing stale disk bytes), and flushing the gutter cache immediately so rails turn solid green with zero false red drift flash.
+6. If the piece has a Proof Check, Clavus runs it before re-locking. Fix failures, then re-lock again.
 
 That loop is intentional: locked code stays locked until **you** open it.
 
@@ -60,7 +60,7 @@ That loop is intentional: locked code stays locked until **you** open it.
 Track the lock map; ignore volatile local state and generated hook configs if your team regenerates them from Shield:
 
 ```gitignore
-# Clavus - track the lock map
+# Clavus: track the lock map
 !.clavus/
 .clavus/*
 !.clavus/clenched.json

@@ -8,7 +8,7 @@ Site: [clavus.dev/architecture](https://clavus.dev/architecture).
 
 ## Syntax-aware AST anchoring (not line numbers)
 
-Piece locks bind to **syntax units** — functions and classes — via the language grammar (TypeScript / JavaScript / Python). Clavus records a stable id, a content seal, and (for span locks) a short weld comment (`// clavus:` or `# clavus:`) so protection survives ordinary line drift from edits elsewhere in the file.
+Piece locks bind to **syntax units** (functions and classes) via the language grammar (TypeScript / JavaScript / Python). Clavus records a stable id, a content seal, and (for span locks) a short weld comment (`// clavus:` or `# clavus:`) so protection survives ordinary line drift from edits elsewhere in the file.
 
 Whole-file and folder locks seal the **file contents** instead of inserting weld comments. Either way, enforcement is content-aware: edits outside a sealed region are allowed; edits that change sealed bytes without an unlock are blocked.
 
@@ -31,7 +31,7 @@ Agents may **tighten** (add locks, attach checks, link features, re-lock after y
 
 When locked code is involved in a failure, Clavus keeps the vault **readable**. Agents get full read access and a structured **Unlock Proposal** protocol instead of being encouraged to bypass the lock through callers.
 
-Deterministic diagnosis ranks likely root-cause protected pieces from failing checks and recent shield events so you can unlock the smallest correct surface — not guess with more tokens.
+Deterministic diagnosis ranks likely root-cause protected pieces from failing checks and recent shield events so you can unlock the smallest correct surface, not guess with more tokens.
 
 ## Credit-Burn Circuit Breaker
 

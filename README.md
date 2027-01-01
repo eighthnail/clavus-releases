@@ -1,18 +1,18 @@
-# Clavus — Public Releases
+# Clavus: Public Releases
 
-**Clavus** is a local-first deterministic padlock for AI coding agents — lock working code so agents cannot break it or cheat your checks.
+**Clavus** is a local-first deterministic padlock for AI coding agents. Lock working code so agents cannot break it or cheat your checks.
 
 Works today with Cursor, Claude Code, and VS Code · TypeScript, JavaScript, and Python.
 
-This repository is the public beta pack for [clavus.dev](https://clavus.dev): downloadable `.vsix` builds, checksums, and Maker-facing docs. The product runs **entirely on your machine** — your source stays local.
+This repository is the public beta pack for [clavus.dev](https://clavus.dev): downloadable `.vsix` builds, checksums, and Maker-facing docs. The product runs **entirely on your machine**. Your source stays local.
 
 ## Beta overview
 
-- **`.vsix` + Shield hooks** (`clavus`) — install in Cursor or VS Code; Shield wires Cursor and Claude Code hooks.
-- **AST-aware locks** for TypeScript, JavaScript, and Python — piece, file, folder, or whole project.
+- **`.vsix` + Shield hooks** (`clavus`): install in Cursor or VS Code; Shield wires Cursor and Claude Code hooks.
+- **AST-aware locks** for TypeScript, JavaScript, and Python: piece, file, folder, or whole project.
 - **Coupled Proof Checks** so agents cannot silently skip or rewrite your smoke tests.
-- **One-Way Agent Ratchet** — AI can tighten protection; only you unlock or remove it.
-- **Hobbyist (free forever)** — 3 protected pieces. Existing protections are never auto-cleared (**Zero-Hostage Promise**). Pro and Pro+ (Swarm) keys unlock unlimited pieces.
+- **One-Way Agent Ratchet**: AI can tighten protection; only you unlock or remove it.
+- **Hobbyist (free forever)**: 3 protected pieces. Existing protections are never auto-cleared (**Zero-Hostage Promise**). Pro and Pro+ (Swarm) keys unlock unlimited pieces.
 
 ## Download & verify
 
@@ -62,4 +62,4 @@ Please include OS, editor/agent, what worked in the first minute, any formatter 
 
 ## Licence
 
-Proprietary — All Rights Reserved (EighthNail). Use of the beta is governed by [EULA.md](EULA.md).
+Proprietary. All Rights Reserved (EighthNail). Use of the beta is governed by [EULA.md](EULA.md).
